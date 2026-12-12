@@ -5850,7 +5850,7 @@ short landing page. The content is unchanged apart from link updates.</p>
 - Bond angle validation (<strong>Engh &amp; Huber Z-scores</strong>: geometry validated against the landmark 1991 standard deviations)
 - Ramachandran angle checking — upgraded to <strong>Top2018</strong> high-resolution dataset (~15,000 chains)
 - Side-Chain Rotamer validation (Chi1/Chi2 angles checked against backbone-dependent Dunbrack library)
-- Steric clash detection (minimum distance + van der Waals overlap)
+- Steric clash detection: atom pairs closer than 0.5 Å, and Cα atoms of non-adjacent residues closer than 3.0 Å (a lenient check; see <a href="../science/scope-and-limitations/#what-the-clash-check-catches">What the clash check catches</a>)
 - Peptide plane planarity (omega angle)
 - Sequence improbability detection (charge clusters, hydrophobic stretches, etc.)
 - <strong>SASA-based Burial Validation</strong>: Shrake-Rupley algorithm (via biotite) confirming hydrophobic core formation (Kauzmann 1959)
