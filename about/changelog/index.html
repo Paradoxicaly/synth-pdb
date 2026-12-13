@@ -8888,6 +8888,12 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>The wheel installs only <code>synth_pdb</code>.</strong> Package discovery searched the whole
+  repository with setuptools' namespace-package rules, so the 2.3.0 wheel (and
+  earlier ones) also installed the repository's <code>incubator/</code> and <code>artifacts/</code>
+  directories as top-level packages named <code>incubator</code> and <code>artifacts</code>, which
+  could shadow or collide with other packages. <code>packages.find</code> now includes
+  <code>synth_pdb*</code> only.</li>
 <li><strong>The validator reads one model at a time.</strong> A multi-model file, such as an NMR
   ensemble, was validated as if every model were part of one structure, with each
   atom on top of its copies, and checking a 20-model file (1PIT, 17,780 atoms)
