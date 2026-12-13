@@ -5623,8 +5623,30 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#230-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [2.3.0] - 2026-12-13
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[2.3.0] - 2026-12-13">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade notes
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#added" class="md-nav__link">
@@ -7270,8 +7292,30 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#230-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [2.3.0] - 2026-12-13
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[2.3.0] - 2026-12-13">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade notes
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#added" class="md-nav__link">
@@ -8808,6 +8852,21 @@
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="230-2026-12-13">[2.3.0] - 2026-12-13<a class="headerlink" href="#230-2026-12-13" title="Permanent link">&para;</a></h2>
+<h3 id="upgrade-notes">Upgrade notes<a class="headerlink" href="#upgrade-notes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Coordinates change for a given seed</strong> in most structures: side chains that
+  overlapped, any structure containing valine, helices with a proline after
+  their first turn, random coils that needed a redraw, zinc ions whose centroid
+  position was crowded, and the C-terminal OXT/HXT of every uncapped chain (and
+  the last carbonyl O of NME-capped chains).</li>
+<li><strong>Random coils are less compact</strong>, so fewer automatic disulfides form from a
+  random-coil start (<code>--minimize</code> only bonds cysteines that start within 18 Å).</li>
+<li><strong>New validator warnings:</strong> close contacts are now reported by
+  <code>get_warnings()</code> (and as "Notes" in the CLI). They are not violations unless
+  you pass <code>--strict-clashes</code> / <code>strict_clashes=True</code>, so <code>--guarantee-valid</code>
+  behaves as before.</li>
+</ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Close-contact warnings, and <code>--strict-clashes</code>.</strong> The clash check only flags
@@ -8900,9 +8959,6 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   including the carbonyl O and amide H that are placed in the peptide plane. It
   now moves side-chain atoms only, and takes a <code>chain_id</code> for multi-chain
   structures.</p>
-<p>Output coordinates change for any structure whose side chains overlapped, any
-helical proline drawn as cis, any structure containing valine, and any helix with
-a proline after its first turn, any random coil that needed a redraw, and the C-terminal OXT/HXT of every uncapped chain.</p>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The validator's clash check is now documented as lenient: it flags only atoms
