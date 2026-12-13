@@ -5848,8 +5848,8 @@ short landing page. The content is unchanged apart from link updates.</p>
 <p>🔬 <strong>Validation Suite</strong>
 - Bond length validation
 - Bond angle validation (<strong>Engh &amp; Huber Z-scores</strong>: geometry validated against the landmark 1991 standard deviations)
-- Ramachandran angle checking — upgraded to <strong>Top2018</strong> high-resolution dataset (~15,000 chains)
-- Side-Chain Rotamer validation (Chi1/Chi2 angles checked against backbone-dependent Dunbrack library)
+- Ramachandran angle checking on MolProbity's <strong>Top8000</strong> contours (general, Gly, Ile/Val, pre-Pro, trans- and cis-Pro)
+- Side-chain rotamer validation on MolProbity's <strong>Top8000</strong> rotamer contours (all χ angles, symmetric groups folded)
 - Steric clash detection: atom pairs closer than 0.5 Å, and Cα atoms of non-adjacent residues closer than 3.0 Å (a lenient check), plus close-contact warnings calibrated on experimental structures (<code>--strict-clashes</code> makes them violations; see <a href="../science/scope-and-limitations/#what-the-clash-check-catches">What the clash check catches</a>)
 - Peptide plane planarity (omega angle)
 - Sequence improbability detection (charge clusters, hydrophobic stretches, etc.)

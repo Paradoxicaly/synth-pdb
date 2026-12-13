@@ -6366,8 +6366,9 @@ The preferred shape of a side chain strongly depends on the shape of the backbon
 <strong>What</strong>: Realistic backbone geometry validation based on amino acid type using MolProbity/Top8000 data.
 - <strong>Glycine (GLY)</strong>: Correctly allowed in left-handed alpha region (phi &gt; 0).
 - <strong>Proline (PRO)</strong>: Checks against restricted phi angles.
-- <strong>General</strong>: All other residues are checked against standard Favored/Allowed polygons.
-- <strong>Precision</strong>: Uses point-in-polygon algorithms for accurate classification (Favored, Allowed, Outlier).</p>
+- <strong>Pre-proline, Ile/Val, cis-/trans-proline</strong>: each has its own contours.
+- <strong>General</strong>: All other residues use the general Top8000 contours.
+- <strong>Precision</strong>: (φ, ψ) is scored on MolProbity's Top8000 percentile grids (Favored, Allowed, Outlier), the same reference data MolProbity uses.</p>
 </blockquote>
 <h4 id="nerf-geometry-the-construction-engine">📐 NeRF Geometry (The Construction Engine)<a class="headerlink" href="#nerf-geometry-the-construction-engine" title="Permanent link">&para;</a></h4>
 <p><strong>What</strong>: Natural Extension Reference Frame algorithm
@@ -6409,12 +6410,12 @@ The preferred shape of a side chain strongly depends on the shape of the backbon
 <p><strong>Bond Lengths</strong>: Compares N-CA, CA-C, C-N, C-O distances against standard values (±0.05 Å tolerance)</p>
 </li>
 <li>
-<p><strong>Bond Angles</strong>: Validates N-CA-C, CA-C-N, CA-C-O angles (±5° tolerance)</p>
+<p><strong>Bond Angles</strong>: Validates N-CA-C, CA-C-O and C-N-CA angles against Engh &amp; Huber (1991) means, flagging deviations beyond 4 standard deviations</p>
 </li>
 <li>
-<p><strong>Ramachandran Angles</strong>: Checks phi/psi dihedral angles against MolProbity-defined polygonal regions</p>
+<p><strong>Ramachandran Angles</strong>: Scores phi/psi on MolProbity's Top8000 contours</p>
 </li>
-<li><strong>Categories</strong>: General, Glycine, Proline, Pre-Proline</li>
+<li><strong>Categories</strong>: General, Glycine, Ile/Val, Pre-Proline, trans-Proline, cis-Proline</li>
 <li>
 <p><strong>Levels</strong>: Distinguishes between Favored, Allowed, and Outlier status</p>
 </li>
