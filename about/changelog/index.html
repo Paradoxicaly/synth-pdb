@@ -5623,8 +5623,30 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#240-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [2.4.0] - 2026-12-13
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[2.4.0] - 2026-12-13">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade notes
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
@@ -5666,7 +5688,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#upgrade-notes" class="md-nav__link">
+  <a href="#upgrade-notes_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Upgrade notes
@@ -7320,8 +7342,30 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#240-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [2.4.0] - 2026-12-13
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[2.4.0] - 2026-12-13">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade notes
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
@@ -7363,7 +7407,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#upgrade-notes" class="md-nav__link">
+  <a href="#upgrade-notes_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Upgrade notes
@@ -8908,6 +8952,24 @@
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="240-2026-12-13">[2.4.0] - 2026-12-13<a class="headerlink" href="#240-2026-12-13" title="Permanent link">&para;</a></h2>
+<h3 id="upgrade-notes">Upgrade notes<a class="headerlink" href="#upgrade-notes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The validator now judges structures against real reference data</strong>
+  (MolProbity's Top8000 contours and Engh &amp; Huber angles). It accepts much more
+  of real proteins than before, and it may flag different residues than 2.3.0
+  in your own structures. Generated helices, strands and PPII pass.</li>
+<li><strong>Multi-model files are validated one model at a time</strong> (the first by
+  default). Use <code>PDBValidator(..., model=k)</code> or <code>PDBValidator.validate_models()</code>
+  to check other models.</li>
+<li><strong>Coordinates change for a given seed</strong> in structures containing Leu, Gln or
+  Asn, and in random coils whose first draw was a Ramachandran outlier.</li>
+<li><code>get_rotamer_quality_report()</code> adds <code>allowed_rotamers_pct</code> and <code>outlier_pct</code>;
+  the <code>tolerance</code> argument of <code>validate_side_chain_rotamers()</code> is ignored.</li>
+<li>Earlier wheels also installed stray <code>incubator</code> and <code>artifacts</code> packages.
+  Upgrading with pip removes their files; an empty <code>artifacts</code> folder may remain
+  in site-packages and can be deleted.</li>
+</ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>The validator's Ramachandran and rotamer checks now use MolProbity's
@@ -8971,7 +9033,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   reported as a clash rather than treated as bonded.</li>
 </ul>
 <h2 id="230-2026-12-13">[2.3.0] - 2026-12-13<a class="headerlink" href="#230-2026-12-13" title="Permanent link">&para;</a></h2>
-<h3 id="upgrade-notes">Upgrade notes<a class="headerlink" href="#upgrade-notes" title="Permanent link">&para;</a></h3>
+<h3 id="upgrade-notes_1">Upgrade notes<a class="headerlink" href="#upgrade-notes_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Coordinates change for a given seed</strong> in most structures: side chains that
   overlapped, any structure containing valine, helices with a proline after
