@@ -6548,7 +6548,12 @@ the scripts, not to the <code>synth-pdb</code> command.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--validate</code></td>
-<td style="text-align: left;">Run validation checks (bond lengths and angles, Ramachandran, steric clashes, chirality, side-chain rotamers) on the generated PDB. Sequence-composition heuristics are reported as notes and do not count as violations.</td>
+<td style="text-align: left;">Run validation checks (bond lengths and angles, Ramachandran, steric clashes, chirality, side-chain rotamers) on the generated PDB. Sequence-composition heuristics and close contacts are reported as notes and do not count as violations.</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--strict-clashes</code></td>
+<td style="text-align: left;">Count close contacts (heavy atoms under 2.2 A apart, pairs with a hydrogen under 1.3 A) as violations instead of notes. Experimental structures pass this; most unminimized generated structures do not, so combine with --minimize when using --guarantee-valid.</td>
 <td style="text-align: left;">-</td>
 </tr>
 <tr>

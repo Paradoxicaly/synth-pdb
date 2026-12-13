@@ -4795,6 +4795,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the clash check catches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#close-contacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Close contacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5837,6 +5854,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the clash check catches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#close-contacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Close contacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5911,8 +5945,34 @@
 <li>two atoms that are not bonded to each other, and not both bonded to the same third atom, are closer than <strong>0.5 Å</strong>, or</li>
 <li>the Cα atoms of two non-adjacent residues are closer than <strong>3.0 Å</strong>.</li>
 </ul>
-<p>This catches atoms built on top of each other, but not ordinary overlaps. Two non-bonded heavy atoms are normally at least about 3 Å apart, and clash checkers such as MolProbity flag hydrogen overlaps of 0.4 Å or more. A structure can pass <code>synth-pdb</code>'s validator, including <code>--guarantee-valid</code>, and still contain contacts that MolProbity would call severe clashes. The check also computes a van der Waals overlap, but only logs it at debug level; it does not count as a violation.</p>
-<p>To get a structure without such contacts, use <code>--minimize</code> (requires <code>synth-pdb[physics]</code>), or check the output with an independent tool. The threshold is set by <code>min_atom_distance</code> in <code>PDBValidator.validate_steric_clashes()</code>; tightening the default is planned once the generator's remaining sources of close contacts are fixed.</p>
+<p>This catches atoms built on top of each other, but not ordinary overlaps. Two non-bonded heavy atoms are normally at least about 3 Å apart, and clash checkers such as MolProbity flag hydrogen overlaps of 0.4 Å or more.</p>
+<h3 id="close-contacts">Close contacts<a class="headerlink" href="#close-contacts" title="Permanent link">&para;</a></h3>
+<p>The validator also reports <strong>close contacts</strong>: two atoms at least three bonds apart that are closer than</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>two heavy atoms</td>
+<td>2.2 Å</td>
+</tr>
+<tr>
+<td>any pair involving a hydrogen</td>
+<td>1.3 Å</td>
+</tr>
+<tr>
+<td>any pair involving a metal ion</td>
+<td>1.8 Å</td>
+</tr>
+</tbody>
+</table>
+<p>These limits come from experimental structures. Across the twelve reference structures in this repository (including 1UBQ, 1D3Z, 1PGB, 2LGI, 1PIT and 5PTI), no heavy-atom pair comes closer than 2.29 Å and no pair involving a hydrogen closer than 1.38 Å, and the check reports nothing for any of them.</p>
+<p>By default, close contacts are <strong>warnings</strong> (<code>PDBValidator.get_warnings()</code>, or "Notes" in the CLI output) and do not count as violations. With <code>--strict-clashes</code> (or <code>PDBValidator(..., strict_clashes=True)</code>) they count as violations, so <code>--guarantee-valid</code> and <code>--best-of-N</code> treat them as failures.</p>
+<p>Most generated structures still have a few close contacts before minimization, mainly side chains: aromatic rings near the carbonyl one helical turn back, and crowded random coils. Over 20 seeds, strict mode would fail 1 of 20 twenty-residue helices, 4 of 20 thirty-residue strands, but 17 of 20 forty-residue helices and 19 of 20 thirty-residue random coils. After <code>--minimize</code> (requires <code>synth-pdb[physics]</code>), most structures pass. So for <code>--guarantee-valid --strict-clashes</code>, add <code>--minimize</code>. Making strict checking the default is planned once the generator's remaining close contacts are fixed.</p>
 <h2 id="benchmark-guidance">Benchmark guidance<a class="headerlink" href="#benchmark-guidance" title="Permanent link">&para;</a></h2>
 <p>For a benchmark, state the generator version, seed, sequence, conformation options, and any refinement settings. Keep generated structures separate from experimental reference structures, and report the metric being tested. Do not use the requested construction motif as an independent claim of native structure accuracy.</p>
 <p>When comparing analysis tools, include real or independently curated reference cases where available. Synthetic cases are most informative for controlled edge cases, known input-output behavior, and reproducibility; they do not replace validation on experimental data.</p>
