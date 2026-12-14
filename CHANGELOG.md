@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrade notes
+- Batched peptide structures now contain one additional atom (`OXT`) per
+  chain, in both backbone-only and full-atom modes. This also changes the
+  atom count of ensembles returned by `PeptideGenerator.generate_ensemble()`.
+
 ### Fixed
 - **Virtual C-beta position in 6D orientations.** `compute_6d_orientations` and
   `BatchedPeptide.get_6d_orientations` rebuilt a missing C-beta (glycine, or any
