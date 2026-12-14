@@ -9177,6 +9177,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   residue without one) with the wrong chirality, about 2.45 Å from where it
   belongs. Distances and angles involving those residues change; residues with
   a real C-beta are unaffected.</li>
+<li><strong>Backbone-only input to <code>compute_6d_orientations</code>.</strong> Any input with four atoms
+  per residue was assumed to be N, CA, C, CB, so for N, CA, C, O coordinates the
+  carbonyl O was used as the C-beta. Atoms are now always selected by name, and
+  a missing C-beta is rebuilt.</li>
 </ul>
 <h2 id="250-2026-12-13">[2.5.0] - 2026-12-13<a class="headerlink" href="#250-2026-12-13" title="Permanent link">&para;</a></h2>
 <h3 id="upgrade-notes_1">Upgrade notes<a class="headerlink" href="#upgrade-notes_1" title="Permanent link">&para;</a></h3>
