@@ -9214,6 +9214,18 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Nine tutorials killed their own kernel on Colab.</strong> Their setup cells ended
+  with <code>os.kill(os.getpid(), 9)</code> and a printed instruction to run everything
+  again. SIGKILL is not a restart: Colab shows a crashed session and wipes the
+  output, including the instruction, so no structure appeared until the reader
+  worked out for themselves that the notebook had to be run twice. The kill is
+  gone from all nine, and <code>virtual_nmr_spectrometer</code> no longer pins
+  <code>numpy&lt;2.0</code>, the downgrade the restart existed to force. That pin is obsolete:
+  synth-pdb requires only <code>numpy&gt;=1.26.4</code>, and the stack installs and runs on
+  NumPy 2.x. Since Colab already ships NumPy 2.x, the pin was downgrading a
+  working runtime under packages built against it.
+  <code>tests/test_notebook_colab_hygiene.py</code> guards both, because the Colab branch
+  is one no CI run executes.</li>
 <li><strong>Disulfide detection could claim several bonds from one cysteine.</strong> Where
   three or more sulfurs sat within the capture window, every close pair was
   annotated, so a residue could appear in two or three <code>SSBOND</code> records. A

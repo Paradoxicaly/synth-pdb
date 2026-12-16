@@ -6854,13 +6854,12 @@ except ImportError as e:
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># 🛠️ SETUP: Install dependencies (Auto-Restart Mode)</span>
-<span class="c1"># This cell automates the 'Factory Reset' to guarantee NumPy stability.</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># 🛠️ SETUP: Install dependencies</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
-<span class="c1"># File marker to prevent infinite loops</span>
+<span class="c1"># File marker so re-running this cell skips the install</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">"installed.marker"</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">google.colab</span>
@@ -6870,43 +6869,43 @@ except ImportError as e:
         <span class="n">IN_COLAB</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="k">if</span> <span class="n">IN_COLAB</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"🛡️ Locking Environment to NumPy 1.x..."</span><span class="p">)</span>
-        <span class="c1"># 1. Create constraint file (We effectively bully pip into submission here)</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"constraints.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"numpy&lt;2.0</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"openmm&gt;=8.1.0,!=8.5.0,!=8.5.1</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-
-        <span class="c1"># 2. Install with explicit constraints</span>
-        <span class="c1"># We ignore 'shap' errors because we don't use it.</span>
-        <span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="s2">"numpy&lt;2.0"</span> <span class="o">-</span><span class="n">c</span> <span class="n">constraints</span><span class="o">.</span><span class="n">txt</span>
-        <span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">biotite</span> <span class="o">-</span><span class="n">c</span> <span class="n">constraints</span><span class="o">.</span><span class="n">txt</span>
-        <span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">openmm</span> <span class="n">matplotlib</span> <span class="n">ipywidgets</span> <span class="n">py3Dmol</span> <span class="o">-</span><span class="n">c</span> <span class="n">constraints</span><span class="o">.</span><span class="n">txt</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"📦 Installing dependencies ..."</span><span class="p">)</span>
+        <span class="c1"># NumPy is deliberately left unconstrained. This cell used to pin</span>
+        <span class="c1"># numpy&lt;2.0 and then kill the kernel to make the downgrade stick, which</span>
+        <span class="c1"># surfaced as a crashed session and a "Run All Cells again" prompt. The</span>
+        <span class="c1"># pin is obsolete: synth-pdb requires only numpy&gt;=1.26.4, and the stack</span>
+        <span class="c1"># resolves and runs on NumPy 2.x (checked with numpy 2.5.5, biotite</span>
+        <span class="c1"># 2.0.0, OpenMM 8.6.1 and synth-pdb 2.5.0). Colab already ships NumPy</span>
+        <span class="c1"># 2.x, so pip now leaves it in place and nothing has to be reloaded.</span>
+        <span class="c1">#</span>
+        <span class="c1"># The OpenMM exclusions stay: 8.5.0 and 8.5.1 are known-bad releases.</span>
+        <span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="s2">"openmm&gt;=8.1.0,!=8.5.0,!=8.5.1"</span> <span class="n">biotite</span> <span class="n">matplotlib</span> <span class="n">ipywidgets</span> <span class="n">py3Dmol</span>
         <span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">deps</span> <span class="n">synth</span><span class="o">-</span><span class="n">pdb</span>
-        <span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">synth</span><span class="o">-</span><span class="n">nmr</span><span class="o">&gt;=</span><span class="mf">0.8.0</span>  <span class="c1"># required dependency (installs separately due to --no-deps above)</span>
+        <span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="s2">"synth-nmr&gt;=0.8.0"</span>  <span class="c1"># required dependency (separate because of --no-deps above)</span>
         <span class="c1"># Optional: GNN-based neural shift predictor (large install)</span>
         <span class="c1"># !pip install -q 'synth-nmr[ml]'  # uncomment if needed</span>
 
-        <span class="c1"># 3. Create marker</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"installed.marker"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"done"</span><span class="p">)</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"🔄 Installation complete. KERNEL RESTARTING AUTOMATICALLY..."</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"⚠️ Please wait 10 seconds, then Run All Cells again."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Installation complete — no restart needed."</span><span class="p">)</span>
 
-        <span class="c1"># 4. Kill the kernel to force reload of new C-extensions</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">kill</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">(),</span> <span class="mi">9</span><span class="p">)</span>
+        <span class="c1"># No kernel restart: this install runs before any compiled package is</span>
+        <span class="c1"># imported in the session, so nothing stale is left in memory. If an</span>
+        <span class="c1"># import below ever fails with a NumPy binary-compatibility error,</span>
+        <span class="c1"># restart manually (Runtime &gt; Restart session) and run this again.</span>
+
 <span class="k">else</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Dependencies Ready. NumPy: </span><span class="si">{</span><span class="n">numpy</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-2"># 🛠️ SETUP: Install dependencies (Auto-Restart Mode)
-# This cell automates the 'Factory Reset' to guarantee NumPy stability.
+<div class="clipboard-copy-txt" id="cell-2"># 🛠️ SETUP: Install dependencies
 
 import os
 import sys
 
-# File marker to prevent infinite loops
+# File marker so re-running this cell skips the install
 if not os.path.exists("installed.marker"):
     try:
         import google.colab
@@ -6916,31 +6915,32 @@ if not os.path.exists("installed.marker"):
         IN_COLAB = False
 
     if IN_COLAB:
-        print("🛡️ Locking Environment to NumPy 1.x...")
-        # 1. Create constraint file (We effectively bully pip into submission here)
-        with open("constraints.txt", "w") as f:
-            f.write("numpy&lt;2.0\n")
-            f.write("openmm&gt;=8.1.0,!=8.5.0,!=8.5.1\n")
-
-        # 2. Install with explicit constraints
-        # We ignore 'shap' errors because we don't use it.
-        !pip install -q "numpy&lt;2.0" -c constraints.txt
-        !pip install -q biotite -c constraints.txt
-        !pip install -q openmm matplotlib ipywidgets py3Dmol -c constraints.txt
+        print("📦 Installing dependencies ...")
+        # NumPy is deliberately left unconstrained. This cell used to pin
+        # numpy&lt;2.0 and then kill the kernel to make the downgrade stick, which
+        # surfaced as a crashed session and a "Run All Cells again" prompt. The
+        # pin is obsolete: synth-pdb requires only numpy&gt;=1.26.4, and the stack
+        # resolves and runs on NumPy 2.x (checked with numpy 2.5.5, biotite
+        # 2.0.0, OpenMM 8.6.1 and synth-pdb 2.5.0). Colab already ships NumPy
+        # 2.x, so pip now leaves it in place and nothing has to be reloaded.
+        #
+        # The OpenMM exclusions stay: 8.5.0 and 8.5.1 are known-bad releases.
+        !pip install -q "openmm&gt;=8.1.0,!=8.5.0,!=8.5.1" biotite matplotlib ipywidgets py3Dmol
         !pip install -q --no-deps synth-pdb
-        !pip install -q synth-nmr&gt;=0.8.0  # required dependency (installs separately due to --no-deps above)
+        !pip install -q "synth-nmr&gt;=0.8.0"  # required dependency (separate because of --no-deps above)
         # Optional: GNN-based neural shift predictor (large install)
         # !pip install -q 'synth-nmr[ml]'  # uncomment if needed
 
-        # 3. Create marker
         with open("installed.marker", "w") as f:
             f.write("done")
 
-        print("🔄 Installation complete. KERNEL RESTARTING AUTOMATICALLY...")
-        print("⚠️ Please wait 10 seconds, then Run All Cells again.")
+        print("✅ Installation complete — no restart needed.")
 
-        # 4. Kill the kernel to force reload of new C-extensions
-        os.kill(os.getpid(), 9)
+        # No kernel restart: this install runs before any compiled package is
+        # imported in the session, so nothing stale is left in memory. If an
+        # import below ever fails with a NumPy binary-compatibility error,
+        # restart manually (Runtime &gt; Restart session) and run this again.
+
 else:
     import numpy
 

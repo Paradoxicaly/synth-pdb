@@ -6873,9 +6873,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"installed.marker"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"done"</span><span class="p">)</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"🔄 Installation complete. KERNEL RESTARTING AUTOMATICALLY..."</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"⚠️ Please wait 10 seconds, then Run All Cells again."</span><span class="p">)</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">kill</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">(),</span> <span class="mi">9</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Installation complete — no restart needed."</span><span class="p">)</span>
+
+        <span class="c1"># No kernel restart: this install runs before any compiled package is</span>
+        <span class="c1"># imported in the session, so nothing stale is left in memory. If an</span>
+        <span class="c1"># import below ever fails with a NumPy binary-compatibility error,</span>
+        <span class="c1"># restart manually (Runtime &gt; Restart session) and run this again.</span>
+
     <span class="k">else</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Dependencies Ready."</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
@@ -6909,9 +6913,13 @@ if "google.colab" in str(get_ipython()):
         with open("installed.marker", "w") as f:
             f.write("done")
 
-        print("🔄 Installation complete. KERNEL RESTARTING AUTOMATICALLY...")
-        print("⚠️ Please wait 10 seconds, then Run All Cells again.")
-        os.kill(os.getpid(), 9)
+        print("✅ Installation complete — no restart needed.")
+
+        # No kernel restart: this install runs before any compiled package is
+        # imported in the session, so nothing stale is left in memory. If an
+        # import below ever fails with a NumPy binary-compatibility error,
+        # restart manually (Runtime &gt; Restart session) and run this again.
+
     else:
         print("✅ Dependencies Ready.")
 else:
