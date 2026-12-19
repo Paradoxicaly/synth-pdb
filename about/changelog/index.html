@@ -9205,6 +9205,18 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   <code>SSBOND_BONDED_MAX</code> and <code>SSBOND_ANNOTATION_MAX</code>. The generator previously
   hardcoded its capture window, so the writer and the checker could have
   drifted apart.</li>
+<li><strong>Rendered tutorial outputs on the documentation site.</strong> The docs workflow
+  now executes the 19 notebooks listed in <code>.github/rendered-notebooks.txt</code>
+  before running mkdocs, so published tutorials show their figures, tables and
+  3D viewers instead of bare source code. Execution happens in the workflow's
+  own checkout and nothing is committed, because <code>gh-deploy</code> pushes only the
+  built site. A notebook earns rendered output by being executed in
+  <code>test_notebooks_colab.yml</code>; <code>tests/test_rendered_notebooks.py</code> enforces that
+  coupling, along with the nav entries and <code>execute: false</code> that the
+  arrangement depends on. Because the docs build runs with <code>CI</code> blank, to get
+  Plotly figures rather than suppressed ones, <code>test_notebooks_colab.yml</code> also
+  re-runs the rendered notebooks that branch on <code>CI</code> with it blank, so both
+  paths are checked before a deploy takes one.</li>
 </ul>
 <h3 id="upgrade-notes">Upgrade notes<a class="headerlink" href="#upgrade-notes" title="Permanent link">&para;</a></h3>
 <ul>
