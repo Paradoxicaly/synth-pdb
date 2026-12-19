@@ -9226,6 +9226,15 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>29 Colab badges pointed at a branch that does not exist.</strong> The badges
+  embedded in the tutorial notebooks used <code>elkins/synth-pdb/blob/main</code>, and
+  this repository has no <code>main</code> branch, so Colab had nothing to open. All 37
+  notebook badges now use <code>elkins-lab/synth-pdb/blob/master</code>, matching the
+  badges in <code>README.md</code> and the documentation, which were already correct —
+  which is why a reader arriving from the docs site saw a working link while
+  the same notebook's own badge failed. <code>tests/test_notebook_colab_hygiene.py</code>
+  now checks every badge against the owner and branch <code>README.md</code> uses, and
+  that the file it names is in the repository.</li>
 <li><strong>Nine tutorials killed their own kernel on Colab.</strong> Their setup cells ended
   with <code>os.kill(os.getpid(), 9)</code> and a printed instruction to run everything
   again. SIGKILL is not a restart: Colab shows a crashed session and wipes the
