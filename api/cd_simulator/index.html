@@ -2045,34 +2045,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/executed_msa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    The Co-Evolution MSA Factory: Direct Coupling Analysis (DCA)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorials/noe_network_explorer/" class="md-nav__link">
         
   
@@ -6674,7 +6646,7 @@ fraction of each secondary structure element in the PDB model.</p>
 </span><span id="synth_pdb.cd_simulator.CDSimulator--source--__span-0-171"><a id="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-171" name="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-171"></a>
 </span><span id="synth_pdb.cd_simulator.CDSimulator--source--__span-0-172"><a id="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-172" name="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-172"></a>        <span class="k">if</span> <span class="n">save_path</span><span class="p">:</span>
 </span><span id="synth_pdb.cd_simulator.CDSimulator--source--__span-0-173"><a id="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-173" name="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-173"></a>            <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">save_path</span><span class="p">)</span>
-</span><span id="synth_pdb.cd_simulator.CDSimulator--source--__span-0-174"><a id="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-174" name="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-174"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CD plot saved to </span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.cd_simulator.CDSimulator--source--__span-0-174"><a id="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-174" name="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-174"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"CD plot saved to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">save_path</span><span class="p">)</span>
 </span><span id="synth_pdb.cd_simulator.CDSimulator--source--__span-0-175"><a id="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-175" name="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-175"></a>        <span class="k">else</span><span class="p">:</span>
 </span><span id="synth_pdb.cd_simulator.CDSimulator--source--__span-0-176"><a id="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-176" name="synth_pdb.cd_simulator.CDSimulator--source--__codelineno-0-176"></a>            <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
@@ -6850,7 +6822,7 @@ fraction of each secondary structure element in the PDB model.</p>
 </span><span id="synth_pdb.cd_simulator.CDSimulator.plot--source--__span-0-171"><a id="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-171" name="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-171"></a>
 </span><span id="synth_pdb.cd_simulator.CDSimulator.plot--source--__span-0-172"><a id="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-172" name="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-172"></a>    <span class="k">if</span> <span class="n">save_path</span><span class="p">:</span>
 </span><span id="synth_pdb.cd_simulator.CDSimulator.plot--source--__span-0-173"><a id="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-173" name="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-173"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">save_path</span><span class="p">)</span>
-</span><span id="synth_pdb.cd_simulator.CDSimulator.plot--source--__span-0-174"><a id="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-174" name="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-174"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CD plot saved to </span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.cd_simulator.CDSimulator.plot--source--__span-0-174"><a id="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-174" name="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-174"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"CD plot saved to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">save_path</span><span class="p">)</span>
 </span><span id="synth_pdb.cd_simulator.CDSimulator.plot--source--__span-0-175"><a id="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-175" name="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-175"></a>    <span class="k">else</span><span class="p">:</span>
 </span><span id="synth_pdb.cd_simulator.CDSimulator.plot--source--__span-0-176"><a id="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-176" name="synth_pdb.cd_simulator.CDSimulator.plot--source--__codelineno-0-176"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>

@@ -2045,34 +2045,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/executed_msa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    The Co-Evolution MSA Factory: Direct Coupling Analysis (DCA)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorials/noe_network_explorer/" class="md-nav__link">
         
   
@@ -6232,7 +6204,7 @@ It uses a Structural Bioinformatics approach:
 </span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-57"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-57" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-57"></a>        <span class="c1"># Biotite 0.38+ supports this</span>
 </span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-58"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-58" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-58"></a>        <span class="n">sasa</span> <span class="o">=</span> <span class="n">struc</span><span class="o">.</span><span class="n">sasa</span><span class="p">(</span><span class="n">atom_array</span><span class="p">,</span> <span class="n">probe_radius</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>  <span class="c1"># 1.4A is radius of water molecule</span>
 </span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-59"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-59" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-59"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-60"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-60" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-60"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SASA Check failed (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">). Falling back to dummy SASA (all exposed)."</span><span class="p">)</span>
+</span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-60"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-60" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-60"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"SASA Check failed (</span><span class="si">%s</span><span class="s2">). Falling back to dummy SASA (all exposed)."</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 </span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-61"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-61" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-61"></a>        <span class="c1"># Fallback if libraries missing or structure invalid</span>
 </span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-62"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-62" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-62"></a>        <span class="n">residue_count</span> <span class="o">=</span> <span class="n">struc</span><span class="o">.</span><span class="n">get_residue_count</span><span class="p">(</span><span class="n">atom_array</span><span class="p">)</span>
 </span><span id="synth_pdb.evolution.calculate_relative_sasa--source--__span-0-63"><a id="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-63" name="synth_pdb.evolution.calculate_relative_sasa--source--__codelineno-0-63"></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">residue_count</span><span class="p">)</span>
@@ -6499,7 +6471,7 @@ It uses a Structural Bioinformatics approach:
 </span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-146"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-146" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-146"></a>    <span class="n">initial_seq</span> <span class="o">=</span> <span class="p">[</span><span class="n">three_to_one</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res_names</span><span class="p">]</span>
 </span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-147"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-147" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-147"></a>
 </span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-148"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-148" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-148"></a>    <span class="n">msa</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-149"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-149" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-149"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Simulating evolution for </span><span class="si">{</span><span class="n">n_seqs</span><span class="si">}</span><span class="s2"> generations..."</span><span class="p">)</span>
+</span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-149"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-149" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-149"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Simulating evolution for </span><span class="si">%s</span><span class="s2"> generations..."</span><span class="p">,</span> <span class="n">n_seqs</span><span class="p">)</span>
 </span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-150"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-150" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-150"></a>
 </span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-151"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-151" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-151"></a>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_seqs</span><span class="p">):</span>
 </span><span id="synth_pdb.evolution.generate_msa_sequences--source--__span-0-152"><a id="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-152" name="synth_pdb.evolution.generate_msa_sequences--source--__codelineno-0-152"></a>        <span class="c1"># Start from original (Star phylogeny) or evolve cumulatively?</span>
@@ -6561,7 +6533,7 @@ It uses a Structural Bioinformatics approach:
 </span><span id="synth_pdb.evolution.write_msa--source--__span-0-182"><a id="synth_pdb.evolution.write_msa--source--__codelineno-0-182" name="synth_pdb.evolution.write_msa--source--__codelineno-0-182"></a>        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">seq</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sequences</span><span class="p">):</span>
 </span><span id="synth_pdb.evolution.write_msa--source--__span-0-183"><a id="synth_pdb.evolution.write_msa--source--__codelineno-0-183" name="synth_pdb.evolution.write_msa--source--__codelineno-0-183"></a>            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&gt;seq_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 </span><span id="synth_pdb.evolution.write_msa--source--__span-0-184"><a id="synth_pdb.evolution.write_msa--source--__codelineno-0-184" name="synth_pdb.evolution.write_msa--source--__codelineno-0-184"></a>            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seq</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="synth_pdb.evolution.write_msa--source--__span-0-185"><a id="synth_pdb.evolution.write_msa--source--__codelineno-0-185" name="synth_pdb.evolution.write_msa--source--__codelineno-0-185"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MSA written to </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.evolution.write_msa--source--__span-0-185"><a id="synth_pdb.evolution.write_msa--source--__codelineno-0-185" name="synth_pdb.evolution.write_msa--source--__codelineno-0-185"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"MSA written to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>

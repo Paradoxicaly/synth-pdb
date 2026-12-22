@@ -2045,34 +2045,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/executed_msa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    The Co-Evolution MSA Factory: Direct Coupling Analysis (DCA)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorials/noe_network_explorer/" class="md-nav__link">
         
   
@@ -6154,7 +6126,7 @@ Generates scripts for external molecular viewers (PyMOL, ChimeraX).</p>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-16"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-16" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-16"></a><span class="sd">        output_pml: Output path for the PyMOL script.</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-17"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-17" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-17"></a>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-18"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-18" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-18"></a><span class="sd">    """</span>
-</span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-19"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-19" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-19"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Generating PyMOL script: </span><span class="si">{</span><span class="n">output_pml</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-19"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-19" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-19"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Generating PyMOL script: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">output_pml</span><span class="p">)</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-20"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-20" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-20"></a>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-21"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-21" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-21"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">restraints</span><span class="p">:</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-22"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-22" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-22"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No restraints provided. Script will only load structure."</span><span class="p">)</span>
@@ -6188,7 +6160,7 @@ Generates scripts for external molecular viewers (PyMOL, ChimeraX).</p>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-50"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-50" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-50"></a>        <span class="n">a2</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"atom_2"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"atom_name_2"</span><span class="p">))</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-51"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-51" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-51"></a>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-52"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-52" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-52"></a>        <span class="k">if</span> <span class="n">s1</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">s2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-53"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-53" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-53"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skipping restraint </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: Missing sequence number."</span><span class="p">)</span>
+</span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-53"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-53" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-53"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Skipping restraint </span><span class="si">%s</span><span class="s2">: Missing sequence number."</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-54"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-54" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-54"></a>            <span class="k">continue</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-55"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-55" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-55"></a>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-56"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-56" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-56"></a>        <span class="n">sel1</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"(chain </span><span class="si">{</span><span class="n">c1</span><span class="si">}</span><span class="s2"> and resi </span><span class="si">{</span><span class="n">s1</span><span class="si">}</span><span class="s2"> and name </span><span class="si">{</span><span class="n">a1</span><span class="si">}</span><span class="s2">)"</span>
@@ -6210,7 +6182,7 @@ Generates scripts for external molecular viewers (PyMOL, ChimeraX).</p>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-72"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-72" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-72"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_pml</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-73"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-73" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-73"></a>        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">script</span><span class="p">))</span>
 </span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-74"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-74" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-74"></a>
-</span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-75"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-75" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-75"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Generated PyMOL script with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">restraints</span><span class="p">)</span><span class="si">}</span><span class="s2"> restraints."</span><span class="p">)</span>
+</span><span id="synth_pdb.visualization.generate_pymol_script--source--__span-0-75"><a id="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-75" name="synth_pdb.visualization.generate_pymol_script--source--__codelineno-0-75"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Generated PyMOL script with </span><span class="si">%s</span><span class="s2"> restraints."</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">restraints</span><span class="p">))</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>

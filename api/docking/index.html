@@ -2045,34 +2045,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/executed_msa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    The Co-Evolution MSA Factory: Direct Coupling Analysis (DCA)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorials/noe_network_explorer/" class="md-nav__link">
         
   
@@ -6419,7 +6391,7 @@
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-15"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-15" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-15"></a>        <span class="k">try</span><span class="p">:</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-16"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-16" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-16"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">forcefield</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">ForceField</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">forcefield_name</span><span class="p">,</span> <span class="s2">"amber14/tip3pfb.xml"</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-17"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-17" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-17"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="synth_pdb.docking.DockingPrep--source--__span-0-18"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-18" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-18"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed to load forcefield '</span><span class="si">{</span><span class="n">forcefield_name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.docking.DockingPrep--source--__span-0-18"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-18" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-18"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Failed to load forcefield '</span><span class="si">%s</span><span class="s2">': </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">forcefield_name</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-19"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-19" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-19"></a>            <span class="k">raise</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-20"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-20" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-20"></a>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-21"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-21" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-21"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">write_pqr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_pdb</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_pqr</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -6585,11 +6557,11 @@
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-181"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-181" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-181"></a>                            <span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-182"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-182" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-182"></a>                            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-183"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-183" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-183"></a>
-</span><span id="synth_pdb.docking.DockingPrep--source--__span-0-184"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-184" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-184"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Successfully wrote PQR to </span><span class="si">{</span><span class="n">output_pqr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.docking.DockingPrep--source--__span-0-184"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-184" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-184"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Successfully wrote PQR to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">output_pqr</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-185"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-185" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-185"></a>            <span class="k">return</span> <span class="kc">True</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-186"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-186" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-186"></a>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-187"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-187" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-187"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="synth_pdb.docking.DockingPrep--source--__span-0-188"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-188" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-188"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PQR generation failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.docking.DockingPrep--source--__span-0-188"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-188" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-188"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"PQR generation failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep--source--__span-0-189"><a id="synth_pdb.docking.DockingPrep--source--__codelineno-0-189" name="synth_pdb.docking.DockingPrep--source--__codelineno-0-189"></a>            <span class="k">return</span> <span class="kc">False</span>
 </span></code></pre></div></td></tr></table></div>
               </details>
@@ -7026,11 +6998,11 @@ Radii are derived from Lennard-Jones sigma (sigma / 2).</p>
 </span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-181"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-181" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-181"></a>                        <span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-182"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-182" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-182"></a>                        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-183"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-183" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-183"></a>
-</span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-184"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-184" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-184"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Successfully wrote PQR to </span><span class="si">{</span><span class="n">output_pqr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-184"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-184" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-184"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Successfully wrote PQR to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">output_pqr</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-185"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-185" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-185"></a>        <span class="k">return</span> <span class="kc">True</span>
 </span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-186"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-186" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-186"></a>
 </span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-187"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-187" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-187"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-188"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-188" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-188"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PQR generation failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-188"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-188" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-188"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"PQR generation failed: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 </span><span id="synth_pdb.docking.DockingPrep.write_pqr--source--__span-0-189"><a id="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-189" name="synth_pdb.docking.DockingPrep.write_pqr--source--__codelineno-0-189"></a>        <span class="k">return</span> <span class="kc">False</span>
 </span></code></pre></div></td></tr></table></div>
             </details>

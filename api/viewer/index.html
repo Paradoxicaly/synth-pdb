@@ -2045,34 +2045,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/executed_msa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    The Co-Evolution MSA Factory: Direct Coupling Analysis (DCA)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorials/noe_network_explorer/" class="md-nav__link">
         
   
@@ -6492,7 +6464,7 @@ view_structure_in_browser(pdb, "1UBQ.pdb")</p>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-57"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-57" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-57"></a>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-58"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-58" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-58"></a><span class="sd">    """</span>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-59"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-59" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-59"></a>    <span class="k">try</span><span class="p">:</span>
-</span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-60"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-60" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-60"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Opening 3D viewer for </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-60"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-60" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-60"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Opening 3D viewer for </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-61"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-61" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-61"></a>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-62"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-62" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-62"></a>        <span class="c1"># Generate HTML with embedded 3Dmol.js viewer</span>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-63"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-63" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-63"></a>        <span class="n">html</span> <span class="o">=</span> <span class="n">_create_3dmol_html</span><span class="p">(</span>
@@ -6509,10 +6481,10 @@ view_structure_in_browser(pdb, "1UBQ.pdb")</p>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-74"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-74" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-74"></a>        <span class="c1"># Open in default browser</span>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-75"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-75" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-75"></a>        <span class="n">webbrowser</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file://</span><span class="si">{</span><span class="n">temp_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-76"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-76" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-76"></a>
-</span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-77"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-77" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-77"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"3D viewer opened in browser: </span><span class="si">{</span><span class="n">temp_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-77"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-77" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-77"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"3D viewer opened in browser: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">temp_path</span><span class="p">)</span>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-78"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-78" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-78"></a>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-79"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-79" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-79"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-80"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-80" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-80"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed to open 3D viewer: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-80"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-80" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-80"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Failed to open 3D viewer: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 </span><span id="synth_pdb.viewer.view_structure_in_browser--source--__span-0-81"><a id="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-81" name="synth_pdb.viewer.view_structure_in_browser--source--__codelineno-0-81"></a>        <span class="k">raise</span>
 </span></code></pre></div></td></tr></table></div>
             </details>

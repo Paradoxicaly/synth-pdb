@@ -2045,34 +2045,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/executed_msa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    The Co-Evolution MSA Factory: Direct Coupling Analysis (DCA)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorials/noe_network_explorer/" class="md-nav__link">
         
   
@@ -6444,7 +6416,7 @@ the global <code>savefig.format</code> rcParam.</p>
 </span><span id="synth_pdb.quality.plots.save_publication_figure--source--__span-0-77"><a id="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-77" name="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-77"></a>        <span class="n">ext</span> <span class="o">=</span> <span class="s2">"pdf"</span>
 </span><span id="synth_pdb.quality.plots.save_publication_figure--source--__span-0-78"><a id="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-78" name="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-78"></a>
 </span><span id="synth_pdb.quality.plots.save_publication_figure--source--__span-0-79"><a id="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-79" name="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-79"></a>    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">ext</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">transparent</span><span class="o">=</span><span class="n">transparent</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
-</span><span id="synth_pdb.quality.plots.save_publication_figure--source--__span-0-80"><a id="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-80" name="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-80"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Publication figure saved to </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="synth_pdb.quality.plots.save_publication_figure--source--__span-0-80"><a id="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-80" name="synth_pdb.quality.plots.save_publication_figure--source--__codelineno-0-80"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Publication figure saved to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -6569,7 +6541,7 @@ the global <code>savefig.format</code> rcParam.</p>
 </span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-106"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-106" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-106"></a>    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">y_list</span><span class="p">)</span>
 </span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-107"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-107" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-107"></a>
 </span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-108"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-108" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-108"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-</span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-109"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-109" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-109"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Insufficient data for </span><span class="si">{</span><span class="n">atom_type</span><span class="si">}</span><span class="s2"> correlation plot."</span><span class="p">)</span>
+</span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-109"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-109" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-109"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Insufficient data for </span><span class="si">%s</span><span class="s2"> correlation plot."</span><span class="p">,</span> <span class="n">atom_type</span><span class="p">)</span>
 </span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-110"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-110" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-110"></a>        <span class="k">return</span> <span class="kc">None</span>
 </span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-111"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-111" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-111"></a>
 </span><span id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__span-0-112"><a id="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-112" name="synth_pdb.quality.plots.plot_chemical_shift_correlation--source--__codelineno-0-112"></a>    <span class="c1"># Calculate statistics (requires scipy, checked at import time)</span>
