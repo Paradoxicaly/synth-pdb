@@ -7876,7 +7876,13 @@ else:
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ℹ️  py3Dmol not found — 3D viewers will be skipped."</span><span class="p">)</span>
 
 <span class="c1"># Create toggle widget</span>
 <span class="n">structure_selector</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ToggleButtons</span><span class="p">(</span>
@@ -7906,11 +7912,14 @@ else:
             <span class="n">violations</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad_violations</span><span class="p">)</span>
 
         <span class="c1"># 3D Viewer</span>
-        <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_data</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"spectrum"</span><span class="p">}})</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+            <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+            <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_data</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
+            <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"spectrum"</span><span class="p">}})</span>
+            <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+            <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"(3D viewer skipped: py3Dmol is not installed.)"</span><span class="p">)</span>
 
         <span class="c1"># Quality Report</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -7950,7 +7959,13 @@ else:
         <span class="p">)</span>
     <span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-11">import py3Dmol
+<div class="clipboard-copy-txt" id="cell-11">try:
+    import py3Dmol
+
+    HAS_PY3DMOL = True
+except ImportError:
+    HAS_PY3DMOL = False
+    print("ℹ️  py3Dmol not found — 3D viewers will be skipped.")
 
 # Create toggle widget
 structure_selector = widgets.ToggleButtons(
@@ -7980,11 +7995,14 @@ def show_structure(change):
             violations = len(bad_violations)
 
         # 3D Viewer
-        view = py3Dmol.view(width=600, height=400)
-        view.addModel(pdb_data, "pdb")
-        view.setStyle({"cartoon": {"color": "spectrum"}})
-        view.zoomTo()
-        view.show()
+        if HAS_PY3DMOL:
+            view = py3Dmol.view(width=600, height=400)
+            view.addModel(pdb_data, "pdb")
+            view.setStyle({"cartoon": {"color": "spectrum"}})
+            view.zoomTo()
+            view.show()
+        else:
+            print("(3D viewer skipped: py3Dmol is not installed.)")
 
         # Quality Report
         print(f"\n{title}")

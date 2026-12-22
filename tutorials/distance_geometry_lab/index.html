@@ -6721,7 +6721,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
 
 <span class="c1"># Synth-PDB tools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">biotite.structure.io.pdb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pdb</span>
@@ -6731,13 +6730,21 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="kn">import</span><span class="w"> </span><span class="nn">openmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">openmm</span><span class="w"> </span><span class="kn">import</span> <span class="n">app</span><span class="p">,</span> <span class="n">unit</span>
 
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ℹ️  py3Dmol not found — 3D viewers will be skipped."</span><span class="p">)</span>
+
+
 <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Advanced Physics and Visualization Libraries Loaded."</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-2">import os
 import io
 import time
 import numpy as np
-import py3Dmol
 
 # Synth-PDB tools
 import biotite.structure.io.pdb as pdb
@@ -6746,6 +6753,15 @@ from synth_pdb.generator import generate_pdb_content
 # OpenMM Physics Engine
 import openmm as mm
 from openmm import app, unit
+
+try:
+    import py3Dmol
+
+    HAS_PY3DMOL = True
+except ImportError:
+    HAS_PY3DMOL = False
+    print("ℹ️  py3Dmol not found — 3D viewers will be skipped.")
+
 
 print("✅ Advanced Physics and Visualization Libraries Loaded.")</div>
 </div>
@@ -7090,73 +7106,79 @@ print("Simulation complete! Trajectory saved.")</div>
     <span class="n">trajectory_data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
 <span class="c1"># Setup Premium Dark-Mode Viewer</span>
-<span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
-<span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#121212"</span><span class="p">)</span>  <span class="c1"># Sleek dark background</span>
+<span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+    <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#121212"</span><span class="p">)</span>  <span class="c1"># Sleek dark background</span>
 
-<span class="c1"># Load all frames for animation</span>
-<span class="n">view</span><span class="o">.</span><span class="n">addModelsAsFrames</span><span class="p">(</span><span class="n">trajectory_data</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
+    <span class="c1"># Load all frames for animation</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">addModelsAsFrames</span><span class="p">(</span><span class="n">trajectory_data</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
 
-<span class="c1"># Style the protein (Cyan Cartoon + sleek sticks)</span>
-<span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">(</span>
-    <span class="p">{</span>
-        <span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#00ffff"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">},</span>
-        <span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"cyanCarbon"</span><span class="p">},</span>
-    <span class="p">}</span>
-<span class="p">)</span>
+    <span class="c1"># Style the protein (Cyan Cartoon + sleek sticks)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#00ffff"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">},</span>
+            <span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"cyanCarbon"</span><span class="p">},</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
 
-<span class="c1"># We draw the initial constraints on the first model (but they persist visually in py3Dmol if attached to the view)</span>
-<span class="c1"># To animate constraints dynamically is tricky in py3Dmol, so we will show the structure folding *into* the constraints,</span>
-<span class="c1"># or we can draw the constraints on the final model. Let's draw them globally so you see the target distances.</span>
-<span class="k">for</span> <span class="n">idx_i</span><span class="p">,</span> <span class="n">idx_j</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">restraints</span><span class="p">:</span>
-    <span class="n">atom_a</span> <span class="o">=</span> <span class="n">structure</span><span class="p">[</span><span class="n">idx_i</span><span class="p">]</span>
-    <span class="n">atom_b</span> <span class="o">=</span> <span class="n">structure</span><span class="p">[</span><span class="n">idx_j</span><span class="p">]</span>
-    <span class="c1"># We will just draw lines indicating the *connectivity* of the rubber bands.</span>
-    <span class="c1"># Since the atoms move, we'll just style the CA atoms to glow, or draw static target lines.</span>
-    <span class="k">pass</span>
+    <span class="c1"># We draw the initial constraints on the first model (but they persist visually in py3Dmol if attached to the view)</span>
+    <span class="c1"># To animate constraints dynamically is tricky in py3Dmol, so we will show the structure folding *into* the constraints,</span>
+    <span class="c1"># or we can draw the constraints on the final model. Let's draw them globally so you see the target distances.</span>
+    <span class="k">for</span> <span class="n">idx_i</span><span class="p">,</span> <span class="n">idx_j</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">restraints</span><span class="p">:</span>
+        <span class="n">atom_a</span> <span class="o">=</span> <span class="n">structure</span><span class="p">[</span><span class="n">idx_i</span><span class="p">]</span>
+        <span class="n">atom_b</span> <span class="o">=</span> <span class="n">structure</span><span class="p">[</span><span class="n">idx_j</span><span class="p">]</span>
+        <span class="c1"># We will just draw lines indicating the *connectivity* of the rubber bands.</span>
+        <span class="c1"># Since the atoms move, we'll just style the CA atoms to glow, or draw static target lines.</span>
+        <span class="k">pass</span>
 
-<span class="c1"># Actually, py3Dmol allows adding shapes to specific frames!</span>
-<span class="c1"># But for simplicity, let's just animate the protein itself and highlight the CA atoms that are constrained.</span>
-<span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">({</span><span class="s2">"atom"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#ff00ff"</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}})</span>
+    <span class="c1"># Actually, py3Dmol allows adding shapes to specific frames!</span>
+    <span class="c1"># But for simplicity, let's just animate the protein itself and highlight the CA atoms that are constrained.</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">({</span><span class="s2">"atom"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#ff00ff"</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}})</span>
 
-<span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-<span class="n">view</span><span class="o">.</span><span class="n">animate</span><span class="p">({</span><span class="s2">"loop"</span><span class="p">:</span> <span class="s2">"forward"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"interval"</span><span class="p">:</span> <span class="mi">50</span><span class="p">})</span>
-<span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">animate</span><span class="p">({</span><span class="s2">"loop"</span><span class="p">:</span> <span class="s2">"forward"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"interval"</span><span class="p">:</span> <span class="mi">50</span><span class="p">})</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"(3D viewer skipped: py3Dmol is not installed.)"</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-7">with open(trajectory_path) as f:
     trajectory_data = f.read()
 
 # Setup Premium Dark-Mode Viewer
-view = py3Dmol.view(width=800, height=500)
-view.setBackgroundColor("#121212")  # Sleek dark background
+if HAS_PY3DMOL:
+    view = py3Dmol.view(width=800, height=500)
+    view.setBackgroundColor("#121212")  # Sleek dark background
 
-# Load all frames for animation
-view.addModelsAsFrames(trajectory_data, "pdb")
+    # Load all frames for animation
+    view.addModelsAsFrames(trajectory_data, "pdb")
 
-# Style the protein (Cyan Cartoon + sleek sticks)
-view.setStyle(
-    {
-        "cartoon": {"color": "#00ffff", "opacity": 0.8},
-        "stick": {"radius": 0.1, "colorscheme": "cyanCarbon"},
-    }
-)
+    # Style the protein (Cyan Cartoon + sleek sticks)
+    view.setStyle(
+        {
+            "cartoon": {"color": "#00ffff", "opacity": 0.8},
+            "stick": {"radius": 0.1, "colorscheme": "cyanCarbon"},
+        }
+    )
 
-# We draw the initial constraints on the first model (but they persist visually in py3Dmol if attached to the view)
-# To animate constraints dynamically is tricky in py3Dmol, so we will show the structure folding *into* the constraints,
-# or we can draw the constraints on the final model. Let's draw them globally so you see the target distances.
-for idx_i, idx_j, r0, k in restraints:
-    atom_a = structure[idx_i]
-    atom_b = structure[idx_j]
-    # We will just draw lines indicating the *connectivity* of the rubber bands.
-    # Since the atoms move, we'll just style the CA atoms to glow, or draw static target lines.
-    pass
+    # We draw the initial constraints on the first model (but they persist visually in py3Dmol if attached to the view)
+    # To animate constraints dynamically is tricky in py3Dmol, so we will show the structure folding *into* the constraints,
+    # or we can draw the constraints on the final model. Let's draw them globally so you see the target distances.
+    for idx_i, idx_j, r0, k in restraints:
+        atom_a = structure[idx_i]
+        atom_b = structure[idx_j]
+        # We will just draw lines indicating the *connectivity* of the rubber bands.
+        # Since the atoms move, we'll just style the CA atoms to glow, or draw static target lines.
+        pass
 
-# Actually, py3Dmol allows adding shapes to specific frames!
-# But for simplicity, let's just animate the protein itself and highlight the CA atoms that are constrained.
-view.addStyle({"atom": "CA"}, {"sphere": {"color": "#ff00ff", "radius": 0.4}})
+    # Actually, py3Dmol allows adding shapes to specific frames!
+    # But for simplicity, let's just animate the protein itself and highlight the CA atoms that are constrained.
+    view.addStyle({"atom": "CA"}, {"sphere": {"color": "#ff00ff", "radius": 0.4}})
 
-view.zoomTo()
-view.animate({"loop": "forward", "step": 1, "interval": 50})
-view.show()</div>
+    view.zoomTo()
+    view.animate({"loop": "forward", "step": 1, "interval": 50})
+    view.show()
+else:
+    print("(3D viewer skipped: py3Dmol is not installed.)")</div>
 </div>
 </div>
 </div>

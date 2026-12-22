@@ -6964,7 +6964,6 @@ print("✅ Environment configured!")</div>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTML</span><span class="p">,</span> <span class="n">clear_output</span><span class="p">,</span> <span class="n">display</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntSlider</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.decomposition</span><span class="w"> </span><span class="kn">import</span> <span class="n">PCA</span>
@@ -6972,19 +6971,36 @@ print("✅ Environment configured!")</div>
 <span class="kn">from</span><span class="w"> </span><span class="nn">synth_pdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">PeptideGenerator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">synth_pdb.batch_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchedGenerator</span>
 
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ℹ️  py3Dmol not found — 3D viewers will be skipped."</span><span class="p">)</span>
+
+
 <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Latent Space Explorer Ready!"</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-2">import ipywidgets as widgets
 import matplotlib.pyplot as plt
 import numpy as np
 import plotly.graph_objects as go
-import py3Dmol
 from IPython.display import HTML, clear_output, display
 from ipywidgets import IntSlider
 from sklearn.decomposition import PCA
 
 from synth_pdb import PeptideGenerator
 from synth_pdb.batch_generator import BatchedGenerator
+
+try:
+    import py3Dmol
+
+    HAS_PY3DMOL = True
+except ImportError:
+    HAS_PY3DMOL = False
+    print("ℹ️  py3Dmol not found — 3D viewers will be skipped.")
+
 
 print("✅ Latent Space Explorer Ready!")</div>
 </div>
@@ -7621,12 +7637,15 @@ fig.show(renderer="json" if os.getenv("CI") else None)</div>
             <span class="p">)</span>
 
             <span class="c1"># 3D viewer</span>
-            <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
-            <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">pdb</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
-            <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"chainHetatm"</span><span class="p">}})</span>
-            <span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#1a1a1a"</span><span class="p">)</span>
-            <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-            <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+                <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+                <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">pdb</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
+                <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"chainHetatm"</span><span class="p">}})</span>
+                <span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#1a1a1a"</span><span class="p">)</span>
+                <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+                <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"(3D viewer skipped: py3Dmol is not installed.)"</span><span class="p">)</span>
 
             <span class="c1"># Distance map</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
@@ -7714,12 +7733,15 @@ if not IN_CI:
             )
 
             # 3D viewer
-            view = py3Dmol.view(width=500, height=400)
-            view.addModel(res.pdb, "pdb")
-            view.setStyle({"stick": {"colorscheme": "chainHetatm"}})
-            view.setBackgroundColor("#1a1a1a")
-            view.zoomTo()
-            view.show()
+            if HAS_PY3DMOL:
+                view = py3Dmol.view(width=500, height=400)
+                view.addModel(res.pdb, "pdb")
+                view.setStyle({"stick": {"colorscheme": "chainHetatm"}})
+                view.setBackgroundColor("#1a1a1a")
+                view.zoomTo()
+                view.show()
+            else:
+                print("(3D viewer skipped: py3Dmol is not installed.)")
 
             # Distance map
             fig, ax = plt.subplots(1, 1, figsize=(4, 4))
@@ -7771,12 +7793,12 @@ if not IN_CI:
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jupyter-widgets jp-OutputArea-output" id="9afe3e83-f45c-464f-89de-97d3b9fb2947" tabindex="0">
+<div class="jupyter-widgets jp-OutputArea-output" id="5fa7cd74-73f6-4fb6-9111-55f4073ffd96" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('9afe3e83-f45c-464f-89de-97d3b9fb2947');
+var element = document.getElementById('5fa7cd74-73f6-4fb6-9111-55f4073ffd96');
 </script>
 <script type="application/vnd.jupyter.widget-view+json">
-{"model_id": "cdc96d500aeb4119a78ac612b38be3e4", "version_major": 2, "version_minor": 0}
+{"model_id": "c4d35a4e25f041b3b7783c52e939ce34", "version_major": 2, "version_minor": 0}
 </script>
 </div>
 </div>
@@ -7824,7 +7846,7 @@ var element = document.getElementById('9afe3e83-f45c-464f-89de-97d3b9fb2947');
 </div> <!-- jp-Notebook -->
 </div> <!-- jupyter-wrapper -->
 <script type="application/vnd.jupyter.widget-state+json">
-{"state": {"12086d0b24e346638c975a08117f5906": {"model_module": "@jupyter-widgets\/output", "model_module_version": "1.0.0", "model_name": "OutputModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets\/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets\/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_300ad4f03868433f81c38b931ae77c27", "msg_id": "", "outputs": [{"data": {"text\/html": "<div style=\"text-align:center;padding:40px;color:#aaa;border:1px dashed #555;border-radius:8px;font-style:italic;background:#1a1a1a;\">&#128260; Move the slider above to load the 3D structure<\/div>", "text\/plain": "<IPython.core.display.HTML object>"}, "metadata": {}, "output_type": "display_data"}], "tabbable": null, "tooltip": null}}, "2edee499bbdd4b97ae5c4893f51de10b": {"model_module": "@jupyter-widgets\/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets\/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "300ad4f03868433f81c38b931ae77c27": {"model_module": "@jupyter-widgets\/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets\/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "487a96a1eacf4458b1b02a6b04ede5b4": {"model_module": "@jupyter-widgets\/controls", "model_module_version": "2.0.0", "model_name": "SliderStyleModel", "state": {"_model_module": "@jupyter-widgets\/controls", "_model_module_version": "2.0.0", "_model_name": "SliderStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": "", "handle_color": null}}, "8451eb41692c4651946c43fce1a0f10c": {"model_module": "@jupyter-widgets\/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets\/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "500px"}}, "cdc96d500aeb4119a78ac612b38be3e4": {"model_module": "@jupyter-widgets\/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets\/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets\/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_ec884f9fa4b34830b40a8a5a53dda6da", "IPY_MODEL_12086d0b24e346638c975a08117f5906"], "layout": "IPY_MODEL_2edee499bbdd4b97ae5c4893f51de10b", "tabbable": null, "tooltip": null}}, "ec884f9fa4b34830b40a8a5a53dda6da": {"model_module": "@jupyter-widgets\/controls", "model_module_version": "2.0.0", "model_name": "IntSliderModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets\/controls", "_model_module_version": "2.0.0", "_model_name": "IntSliderModel", "_view_count": null, "_view_module": "@jupyter-widgets\/controls", "_view_module_version": "2.0.0", "_view_name": "IntSliderView", "behavior": "drag-tap", "continuous_update": true, "description": "Structure:", "description_allow_html": false, "disabled": false, "layout": "IPY_MODEL_8451eb41692c4651946c43fce1a0f10c", "max": 499, "min": 0, "orientation": "horizontal", "readout": true, "readout_format": "d", "step": 1, "style": "IPY_MODEL_487a96a1eacf4458b1b02a6b04ede5b4", "tabbable": null, "tooltip": null, "value": 0}}}, "version_major": 2, "version_minor": 0}
+{"state": {"162463f63818423689a4a2925ca9bd65": {"model_module": "@jupyter-widgets\/controls", "model_module_version": "2.0.0", "model_name": "SliderStyleModel", "state": {"_model_module": "@jupyter-widgets\/controls", "_model_module_version": "2.0.0", "_model_name": "SliderStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "description_width": "", "handle_color": null}}, "7d18e5903efe49b48faa99c4037e1b2e": {"model_module": "@jupyter-widgets\/output", "model_module_version": "1.0.0", "model_name": "OutputModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets\/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets\/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_998a3bdcb908400fba54095e799cff27", "msg_id": "", "outputs": [{"data": {"text\/html": "<div style=\"text-align:center;padding:40px;color:#aaa;border:1px dashed #555;border-radius:8px;font-style:italic;background:#1a1a1a;\">&#128260; Move the slider above to load the 3D structure<\/div>", "text\/plain": "<IPython.core.display.HTML object>"}, "metadata": {}, "output_type": "display_data"}], "tabbable": null, "tooltip": null}}, "83b70918c921412599ee043f94c6abdc": {"model_module": "@jupyter-widgets\/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets\/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "500px"}}, "998a3bdcb908400fba54095e799cff27": {"model_module": "@jupyter-widgets\/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets\/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "c4d35a4e25f041b3b7783c52e939ce34": {"model_module": "@jupyter-widgets\/controls", "model_module_version": "2.0.0", "model_name": "VBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets\/controls", "_model_module_version": "2.0.0", "_model_name": "VBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets\/controls", "_view_module_version": "2.0.0", "_view_name": "VBoxView", "box_style": "", "children": ["IPY_MODEL_ccb46aa44ec04c7bb06350d4b706376a", "IPY_MODEL_7d18e5903efe49b48faa99c4037e1b2e"], "layout": "IPY_MODEL_c75bfbb03eaa4cdcb3f0b2f658de809b", "tabbable": null, "tooltip": null}}, "c75bfbb03eaa4cdcb3f0b2f658de809b": {"model_module": "@jupyter-widgets\/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets\/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets\/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "ccb46aa44ec04c7bb06350d4b706376a": {"model_module": "@jupyter-widgets\/controls", "model_module_version": "2.0.0", "model_name": "IntSliderModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets\/controls", "_model_module_version": "2.0.0", "_model_name": "IntSliderModel", "_view_count": null, "_view_module": "@jupyter-widgets\/controls", "_view_module_version": "2.0.0", "_view_name": "IntSliderView", "behavior": "drag-tap", "continuous_update": true, "description": "Structure:", "description_allow_html": false, "disabled": false, "layout": "IPY_MODEL_83b70918c921412599ee043f94c6abdc", "max": 499, "min": 0, "orientation": "horizontal", "readout": true, "readout_format": "d", "step": 1, "style": "IPY_MODEL_162463f63818423689a4a2925ca9bd65", "tabbable": null, "tooltip": null, "value": 0}}}, "version_major": 2, "version_minor": 0}
 </script>
 
         <style>

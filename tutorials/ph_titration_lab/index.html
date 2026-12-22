@@ -6628,18 +6628,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </clipboard-copy>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">biotite.structure.io.pdb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pdb</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">synth_pdb.generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_pdb_content</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">synth_pdb.biophysics</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_ph_titration</span><span class="p">,</span> <span class="n">find_salt_bridges</span><span class="p">,</span> <span class="n">cap_termini</span>
 
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ℹ️  py3Dmol not found — 3D viewers will be skipped."</span><span class="p">)</span>
+
+
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Libraries loaded successfully."</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-2">import io
-import py3Dmol
 import biotite.structure.io.pdb as pdb
 from synth_pdb.generator import generate_pdb_content
 from synth_pdb.biophysics import apply_ph_titration, find_salt_bridges, cap_termini
+
+try:
+    import py3Dmol
+
+    HAS_PY3DMOL = True
+except ImportError:
+    HAS_PY3DMOL = False
+    print("ℹ️  py3Dmol not found — 3D viewers will be skipped.")
+
 
 print("Libraries loaded successfully.")</div>
 </div>
@@ -6746,8 +6762,11 @@ Notice how the salt bridge between Histidine and Glutamate is entirely dependent
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
 
 <span class="c1"># Setup 3D Viewer OUTSIDE the callback to prevent WebGL context exhaustion</span>
-<span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
-<span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+    <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"(3D viewer skipped: py3Dmol is not installed.)"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">visualize_ph</span><span class="p">(</span><span class="n">ph_value</span><span class="p">):</span>
@@ -6766,53 +6785,58 @@ Notice how the salt bridge between Histidine and Glutamate is entirely dependent
     <span class="n">out_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">out_str</span><span class="p">)</span>
     <span class="n">pdb_data</span> <span class="o">=</span> <span class="n">out_str</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span>
 
-    <span class="c1"># 3. Update existing viewer</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">removeAllModels</span><span class="p">()</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">removeAllShapes</span><span class="p">()</span>  <span class="c1"># clear old cylinders</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_data</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+        <span class="c1"># 3. Update existing viewer</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">removeAllModels</span><span class="p">()</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">removeAllShapes</span><span class="p">()</span>  <span class="c1"># clear old cylinders</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_data</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
 
-    <span class="c1"># Style: Grey backbone, colored sidechains for Acidic (Red) and Basic (Blue)</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"lightgrey"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">}})</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">({</span><span class="s2">"resn"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"GLU"</span><span class="p">,</span> <span class="s2">"ASP"</span><span class="p">]},</span> <span class="p">{</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"redCarbon"</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}})</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">(</span>
-        <span class="p">{</span><span class="s2">"resn"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"HIS"</span><span class="p">,</span> <span class="s2">"HIP"</span><span class="p">,</span> <span class="s2">"HIE"</span><span class="p">,</span> <span class="s2">"HID"</span><span class="p">]},</span>
-        <span class="p">{</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"blueCarbon"</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}},</span>
-    <span class="p">)</span>
-
-    <span class="c1"># 4. Draw Salt Bridges as yellow dashed cylinders</span>
-    <span class="n">bridge_count</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">bridge</span> <span class="ow">in</span> <span class="n">salt_bridges</span><span class="p">:</span>
-        <span class="c1"># We need to extract coordinates to draw a cylinder</span>
-        <span class="n">atom_a</span> <span class="o">=</span> <span class="n">titrated_struct</span><span class="p">[</span>
-            <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">res_id</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"res_ia"</span><span class="p">])</span>
-            <span class="o">&amp;</span> <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">atom_name</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"atom_a"</span><span class="p">])</span>
-        <span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">atom_b</span> <span class="o">=</span> <span class="n">titrated_struct</span><span class="p">[</span>
-            <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">res_id</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"res_ib"</span><span class="p">])</span>
-            <span class="o">&amp;</span> <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">atom_name</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"atom_b"</span><span class="p">])</span>
-        <span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-
-        <span class="n">view</span><span class="o">.</span><span class="n">addCylinder</span><span class="p">(</span>
-            <span class="p">{</span>
-                <span class="s2">"start"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_a</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
-                    <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_a</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
-                    <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_a</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
-                <span class="p">},</span>
-                <span class="s2">"end"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_b</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
-                    <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_b</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
-                    <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_b</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
-                <span class="p">},</span>
-                <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
-                <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"yellow"</span><span class="p">,</span>
-                <span class="s2">"dashed"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-            <span class="p">}</span>
+        <span class="c1"># Style: Grey backbone, colored sidechains for Acidic (Red) and Basic (Blue)</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"lightgrey"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">}})</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"resn"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"GLU"</span><span class="p">,</span> <span class="s2">"ASP"</span><span class="p">]},</span> <span class="p">{</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"redCarbon"</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}}</span>
         <span class="p">)</span>
-        <span class="n">bridge_count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"resn"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"HIS"</span><span class="p">,</span> <span class="s2">"HIP"</span><span class="p">,</span> <span class="s2">"HIE"</span><span class="p">,</span> <span class="s2">"HID"</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colorscheme"</span><span class="p">:</span> <span class="s2">"blueCarbon"</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}},</span>
+        <span class="p">)</span>
 
-    <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+        <span class="c1"># 4. Draw Salt Bridges as yellow dashed cylinders</span>
+        <span class="n">bridge_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">bridge</span> <span class="ow">in</span> <span class="n">salt_bridges</span><span class="p">:</span>
+            <span class="c1"># We need to extract coordinates to draw a cylinder</span>
+            <span class="n">atom_a</span> <span class="o">=</span> <span class="n">titrated_struct</span><span class="p">[</span>
+                <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">res_id</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"res_ia"</span><span class="p">])</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">atom_name</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"atom_a"</span><span class="p">])</span>
+            <span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">atom_b</span> <span class="o">=</span> <span class="n">titrated_struct</span><span class="p">[</span>
+                <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">res_id</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"res_ib"</span><span class="p">])</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">titrated_struct</span><span class="o">.</span><span class="n">atom_name</span> <span class="o">==</span> <span class="n">bridge</span><span class="p">[</span><span class="s2">"atom_b"</span><span class="p">])</span>
+            <span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+            <span class="n">view</span><span class="o">.</span><span class="n">addCylinder</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"start"</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_a</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                        <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_a</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                        <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_a</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
+                    <span class="p">},</span>
+                    <span class="s2">"end"</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_b</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                        <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_b</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                        <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">atom_b</span><span class="o">.</span><span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
+                    <span class="p">},</span>
+                    <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+                    <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"yellow"</span><span class="p">,</span>
+                    <span class="s2">"dashed"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+            <span class="n">bridge_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">bridge_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">salt_bridges</span><span class="p">)</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--- pH: </span><span class="si">{</span><span class="n">ph_value</span><span class="si">}</span><span class="s2"> ---"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Salt bridges detected: </span><span class="si">{</span><span class="n">bridge_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -6842,8 +6866,11 @@ Notice how the salt bridge between Histidine and Glutamate is entirely dependent
 from IPython.display import display
 
 # Setup 3D Viewer OUTSIDE the callback to prevent WebGL context exhaustion
-view = py3Dmol.view(width=800, height=400)
-view.show()
+if HAS_PY3DMOL:
+    view = py3Dmol.view(width=800, height=400)
+    view.show()
+else:
+    print("(3D viewer skipped: py3Dmol is not installed.)")
 
 
 def visualize_ph(ph_value):
@@ -6862,53 +6889,58 @@ def visualize_ph(ph_value):
     out_file.write(out_str)
     pdb_data = out_str.getvalue()
 
-    # 3. Update existing viewer
-    view.removeAllModels()
-    view.removeAllShapes()  # clear old cylinders
-    view.addModel(pdb_data, "pdb")
+    if HAS_PY3DMOL:
+        # 3. Update existing viewer
+        view.removeAllModels()
+        view.removeAllShapes()  # clear old cylinders
+        view.addModel(pdb_data, "pdb")
 
-    # Style: Grey backbone, colored sidechains for Acidic (Red) and Basic (Blue)
-    view.setStyle({"cartoon": {"color": "lightgrey", "opacity": 0.8}})
-    view.addStyle({"resn": ["GLU", "ASP"]}, {"stick": {"colorscheme": "redCarbon", "radius": 0.2}})
-    view.addStyle(
-        {"resn": ["HIS", "HIP", "HIE", "HID"]},
-        {"stick": {"colorscheme": "blueCarbon", "radius": 0.2}},
-    )
-
-    # 4. Draw Salt Bridges as yellow dashed cylinders
-    bridge_count = 0
-    for bridge in salt_bridges:
-        # We need to extract coordinates to draw a cylinder
-        atom_a = titrated_struct[
-            (titrated_struct.res_id == bridge["res_ia"])
-            &amp; (titrated_struct.atom_name == bridge["atom_a"])
-        ][0]
-        atom_b = titrated_struct[
-            (titrated_struct.res_id == bridge["res_ib"])
-            &amp; (titrated_struct.atom_name == bridge["atom_b"])
-        ][0]
-
-        view.addCylinder(
-            {
-                "start": {
-                    "x": float(atom_a.coord[0]),
-                    "y": float(atom_a.coord[1]),
-                    "z": float(atom_a.coord[2]),
-                },
-                "end": {
-                    "x": float(atom_b.coord[0]),
-                    "y": float(atom_b.coord[1]),
-                    "z": float(atom_b.coord[2]),
-                },
-                "radius": 0.1,
-                "color": "yellow",
-                "dashed": True,
-            }
+        # Style: Grey backbone, colored sidechains for Acidic (Red) and Basic (Blue)
+        view.setStyle({"cartoon": {"color": "lightgrey", "opacity": 0.8}})
+        view.addStyle(
+            {"resn": ["GLU", "ASP"]}, {"stick": {"colorscheme": "redCarbon", "radius": 0.2}}
         )
-        bridge_count += 1
+        view.addStyle(
+            {"resn": ["HIS", "HIP", "HIE", "HID"]},
+            {"stick": {"colorscheme": "blueCarbon", "radius": 0.2}},
+        )
 
-    view.zoomTo()
-    view.update()
+        # 4. Draw Salt Bridges as yellow dashed cylinders
+        bridge_count = 0
+        for bridge in salt_bridges:
+            # We need to extract coordinates to draw a cylinder
+            atom_a = titrated_struct[
+                (titrated_struct.res_id == bridge["res_ia"])
+                &amp; (titrated_struct.atom_name == bridge["atom_a"])
+            ][0]
+            atom_b = titrated_struct[
+                (titrated_struct.res_id == bridge["res_ib"])
+                &amp; (titrated_struct.atom_name == bridge["atom_b"])
+            ][0]
+
+            view.addCylinder(
+                {
+                    "start": {
+                        "x": float(atom_a.coord[0]),
+                        "y": float(atom_a.coord[1]),
+                        "z": float(atom_a.coord[2]),
+                    },
+                    "end": {
+                        "x": float(atom_b.coord[0]),
+                        "y": float(atom_b.coord[1]),
+                        "z": float(atom_b.coord[2]),
+                    },
+                    "radius": 0.1,
+                    "color": "yellow",
+                    "dashed": True,
+                }
+            )
+            bridge_count += 1
+
+        view.zoomTo()
+        view.update()
+    else:
+        bridge_count = len(salt_bridges)
 
     print(f"--- pH: {ph_value} ---")
     print(f"Salt bridges detected: {bridge_count}")

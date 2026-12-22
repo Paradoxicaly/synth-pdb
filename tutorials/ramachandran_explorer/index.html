@@ -6605,7 +6605,6 @@ We've paired a live <strong>2D Ramachandran topographical map</strong> with a <s
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">widgets</span>
@@ -6619,11 +6618,19 @@ We've paired a live <strong>2D Ramachandran topographical map</strong> with a <s
 <span class="c1"># Disable overly verbose OpenMM warnings for clean UI</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ℹ️  py3Dmol not found — 3D viewers will be skipped."</span><span class="p">)</span>
+
+
 <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"synth_pdb.physics"</span><span class="p">)</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">ERROR</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-2">import os
 import io
-import py3Dmol
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 import ipywidgets as widgets
@@ -6636,6 +6643,15 @@ from synth_pdb.physics import EnergyMinimizer
 
 # Disable overly verbose OpenMM warnings for clean UI
 import logging
+
+try:
+    import py3Dmol
+
+    HAS_PY3DMOL = True
+except ImportError:
+    HAS_PY3DMOL = False
+    print("ℹ️  py3Dmol not found — 3D viewers will be skipped.")
+
 
 logging.getLogger("synth_pdb.physics").setLevel(logging.ERROR)</div>
 </div>
@@ -6715,16 +6731,17 @@ logging.getLogger("synth_pdb.physics").setLevel(logging.ERROR)</div>
     <span class="n">img_widget</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">buf</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">)</span>
 
     <span class="c1"># 4. SETUP THE 3D VIEWER</span>
-    <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_string</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+        <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_string</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
 
-    <span class="c1"># Render with Spacefill to clearly show steric clashes (atoms overlapping)</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">1.2</span><span class="p">}})</span>
-    <span class="c1"># Highlight the backbone in stick</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}},</span> <span class="n">add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="c1"># Render with Spacefill to clearly show steric clashes (atoms overlapping)</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">1.2</span><span class="p">}})</span>
+        <span class="c1"># Highlight the backbone in stick</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}},</span> <span class="n">add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-    <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#1e1e1e"</span><span class="p">)</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#1e1e1e"</span><span class="p">)</span>
 
     <span class="c1"># 5. ASSEMBLE UI</span>
     <span class="c1"># Energy formatting</span>
@@ -6749,8 +6766,12 @@ logging.getLogger("synth_pdb.physics").setLevel(logging.ERROR)</div>
 
     <span class="c1"># Use an Output widget to capture py3Dmol's display</span>
     <span class="n">viewer_out</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Output</span><span class="p">()</span>
-    <span class="k">with</span> <span class="n">viewer_out</span><span class="p">:</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">viewer_out</span><span class="p">:</span>
+            <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">viewer_out</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"(3D viewer skipped: py3Dmol is not installed.)"</span><span class="p">)</span>
 
     <span class="n">ui</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">VBox</span><span class="p">([</span><span class="n">energy_html</span><span class="p">,</span> <span class="n">widgets</span><span class="o">.</span><span class="n">HBox</span><span class="p">([</span><span class="n">img_widget</span><span class="p">,</span> <span class="n">viewer_out</span><span class="p">])])</span>
 
@@ -6812,16 +6833,17 @@ logging.getLogger("synth_pdb.physics").setLevel(logging.ERROR)</div>
     img_widget = widgets.Image(value=buf.read(), format="png")
 
     # 4. SETUP THE 3D VIEWER
-    view = py3Dmol.view(width=400, height=400)
-    view.addModel(pdb_string, "pdb")
+    if HAS_PY3DMOL:
+        view = py3Dmol.view(width=400, height=400)
+        view.addModel(pdb_string, "pdb")
 
-    # Render with Spacefill to clearly show steric clashes (atoms overlapping)
-    view.setStyle({"sphere": {"radius": 1.2}})
-    # Highlight the backbone in stick
-    view.setStyle({"stick": {"radius": 0.2}}, add=True)
+        # Render with Spacefill to clearly show steric clashes (atoms overlapping)
+        view.setStyle({"sphere": {"radius": 1.2}})
+        # Highlight the backbone in stick
+        view.setStyle({"stick": {"radius": 0.2}}, add=True)
 
-    view.zoomTo()
-    view.setBackgroundColor("#1e1e1e")
+        view.zoomTo()
+        view.setBackgroundColor("#1e1e1e")
 
     # 5. ASSEMBLE UI
     # Energy formatting
@@ -6846,8 +6868,12 @@ logging.getLogger("synth_pdb.physics").setLevel(logging.ERROR)</div>
 
     # Use an Output widget to capture py3Dmol's display
     viewer_out = widgets.Output()
-    with viewer_out:
-        view.show()
+    if HAS_PY3DMOL:
+        with viewer_out:
+            view.show()
+    else:
+        with viewer_out:
+            print("(3D viewer skipped: py3Dmol is not installed.)")
 
     ui = widgets.VBox([energy_html, widgets.HBox([img_widget, viewer_out])])
 

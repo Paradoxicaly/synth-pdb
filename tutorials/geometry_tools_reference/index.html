@@ -6710,7 +6710,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="kn">import</span><span class="w"> </span><span class="nn">biotite.structure</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">struc</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">biotite.structure.io.pdb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pdb</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">synth_pdb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">calculate_dihedral</span><span class="p">,</span>
@@ -6719,6 +6718,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <span class="n">rotate_points</span><span class="p">,</span>
     <span class="n">superimpose_structures</span><span class="p">,</span>
 <span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ℹ️  py3Dmol not found — 3D viewers will be skipped."</span><span class="p">)</span>
+
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Setup complete and imports successful!"</span><span class="p">)</span>
 </pre></div>
@@ -6742,7 +6750,6 @@ else:
 import biotite.structure as struc
 import biotite.structure.io.pdb as pdb
 import numpy as np
-import py3Dmol
 
 from synth_pdb.geometry import (
     calculate_dihedral,
@@ -6751,6 +6758,15 @@ from synth_pdb.geometry import (
     rotate_points,
     superimpose_structures,
 )
+
+try:
+    import py3Dmol
+
+    HAS_PY3DMOL = True
+except ImportError:
+    HAS_PY3DMOL = False
+    print("ℹ️  py3Dmol not found — 3D viewers will be skipped.")
+
 
 print("✅ Setup complete and imports successful!")</div>
 </div>
@@ -6881,29 +6897,32 @@ print(f"Bond Check (Expected 1.33): {np.linalg.norm(next_n_pos - pos_c):.3f} Å"
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Final RMSD (Aligned): </span><span class="si">{</span><span class="n">final_rmsd</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> Å"</span><span class="p">)</span>
 
     <span class="c1"># Visual confirmation</span>
-    <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
-    <span class="c1"># We'll use spheres to visualize the point cloud alignment</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">pos</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ca_ref</span><span class="p">[:</span><span class="mi">20</span><span class="p">]):</span>  <span class="c1"># Show first 20 atoms</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">addSphere</span><span class="p">(</span>
-            <span class="p">{</span>
-                <span class="s2">"center"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">])},</span>
-                <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
-                <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"blue"</span><span class="p">,</span>
-                <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
-            <span class="p">}</span>
-        <span class="p">)</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">pos</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ca_aligned</span><span class="p">[:</span><span class="mi">20</span><span class="p">]):</span>
-        <span class="n">view</span><span class="o">.</span><span class="n">addSphere</span><span class="p">(</span>
-            <span class="p">{</span>
-                <span class="s2">"center"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">])},</span>
-                <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
-                <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"red"</span><span class="p">,</span>
-            <span class="p">}</span>
-        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+        <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+        <span class="c1"># We'll use spheres to visualize the point cloud alignment</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">pos</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ca_ref</span><span class="p">[:</span><span class="mi">20</span><span class="p">]):</span>  <span class="c1"># Show first 20 atoms</span>
+            <span class="n">view</span><span class="o">.</span><span class="n">addSphere</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"center"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">])},</span>
+                    <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+                    <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"blue"</span><span class="p">,</span>
+                    <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">pos</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ca_aligned</span><span class="p">[:</span><span class="mi">20</span><span class="p">]):</span>
+            <span class="n">view</span><span class="o">.</span><span class="n">addSphere</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"center"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"y"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">])},</span>
+                    <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+                    <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"red"</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
 
-    <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Blue = Reference | Red = Aligned Mobile"</span><span class="p">)</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Blue = Reference | Red = Aligned Mobile"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"(3D viewer skipped: py3Dmol is not installed.)"</span><span class="p">)</span>
 
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"⚠️ Structural files missing, skipping live visualization: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -6931,29 +6950,32 @@ try:
     print(f"Final RMSD (Aligned): {final_rmsd:.6f} Å")
 
     # Visual confirmation
-    view = py3Dmol.view(width=800, height=400)
-    # We'll use spheres to visualize the point cloud alignment
-    for i, pos in enumerate(ca_ref[:20]):  # Show first 20 atoms
-        view.addSphere(
-            {
-                "center": {"x": float(pos[0]), "y": float(pos[1]), "z": float(pos[2])},
-                "radius": 0.5,
-                "color": "blue",
-                "opacity": 0.5,
-            }
-        )
-    for i, pos in enumerate(ca_aligned[:20]):
-        view.addSphere(
-            {
-                "center": {"x": float(pos[0]), "y": float(pos[1]), "z": float(pos[2])},
-                "radius": 0.3,
-                "color": "red",
-            }
-        )
+    if HAS_PY3DMOL:
+        view = py3Dmol.view(width=800, height=400)
+        # We'll use spheres to visualize the point cloud alignment
+        for i, pos in enumerate(ca_ref[:20]):  # Show first 20 atoms
+            view.addSphere(
+                {
+                    "center": {"x": float(pos[0]), "y": float(pos[1]), "z": float(pos[2])},
+                    "radius": 0.5,
+                    "color": "blue",
+                    "opacity": 0.5,
+                }
+            )
+        for i, pos in enumerate(ca_aligned[:20]):
+            view.addSphere(
+                {
+                    "center": {"x": float(pos[0]), "y": float(pos[1]), "z": float(pos[2])},
+                    "radius": 0.3,
+                    "color": "red",
+                }
+            )
 
-    view.zoomTo()
-    view.show()
-    print("Blue = Reference | Red = Aligned Mobile")
+        view.zoomTo()
+        view.show()
+        print("Blue = Reference | Red = Aligned Mobile")
+    else:
+        print("(3D viewer skipped: py3Dmol is not installed.)")
 
 except Exception as e:
     print(f"⚠️ Structural files missing, skipping live visualization: {e}")</div>

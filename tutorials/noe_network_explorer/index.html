@@ -6683,9 +6683,17 @@ glowing 3D web on the structure, and analyze the per-residue connectivity patter
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.cm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cm</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">biotite.structure.io.pdb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bpdb</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">synth_pdb.generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_pdb_content</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">synth_nmr</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_synthetic_noes</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">HAS_PY3DMOL</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ℹ️  py3Dmol not found — 3D viewers will be skipped."</span><span class="p">)</span>
+
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Environment ready"</span><span class="p">)</span>
 </pre></div>
@@ -6705,9 +6713,17 @@ import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
 import biotite.structure.io.pdb as bpdb
-import py3Dmol
 from synth_pdb.generator import generate_pdb_content
 from synth_nmr import calculate_synthetic_noes
+
+try:
+    import py3Dmol
+
+    HAS_PY3DMOL = True
+except ImportError:
+    HAS_PY3DMOL = False
+    print("ℹ️  py3Dmol not found — 3D viewers will be skipped.")
+
 
 print("✅ Environment ready")</div>
 </div>
@@ -6872,77 +6888,83 @@ print(f"   Mean distance:  {np.mean(distances):.2f} Å")</div>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">520</span><span class="p">)</span>
-<span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_str</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
-<span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#c0c0c0"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.45</span><span class="p">}})</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="k">if</span> <span class="n">HAS_PY3DMOL</span><span class="p">:</span>
+    <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">520</span><span class="p">)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">pdb_str</span><span class="p">,</span> <span class="s2">"pdb"</span><span class="p">)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">setStyle</span><span class="p">({</span><span class="s2">"cartoon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#c0c0c0"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.45</span><span class="p">}})</span>
 
-<span class="c1"># Add Cα spheres for visual anchoring</span>
-<span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">({</span><span class="s2">"atom"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.28</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#e0e0e0"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">}})</span>
+    <span class="c1"># Add Cα spheres for visual anchoring</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">addStyle</span><span class="p">({</span><span class="s2">"atom"</span><span class="p">:</span> <span class="s2">"CA"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.28</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#e0e0e0"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">}})</span>
 
-<span class="c1"># Add contact cylinders — cap at 400 for performance</span>
-<span class="n">displayed</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">contacts</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">displayed</span> <span class="o">&gt;=</span> <span class="mi">400</span><span class="p">:</span>
-        <span class="k">break</span>
-    <span class="n">d</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s2">"distance"</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mf">6.0</span><span class="p">:</span>
-        <span class="n">color</span><span class="p">,</span> <span class="n">opacity</span> <span class="o">=</span> <span class="s2">"#e63946"</span><span class="p">,</span> <span class="mf">0.75</span>
-    <span class="k">elif</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mf">7.0</span><span class="p">:</span>
-        <span class="n">color</span><span class="p">,</span> <span class="n">opacity</span> <span class="o">=</span> <span class="s2">"#f4a261"</span><span class="p">,</span> <span class="mf">0.65</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">color</span><span class="p">,</span> <span class="n">opacity</span> <span class="o">=</span> <span class="s2">"#ffd166"</span><span class="p">,</span> <span class="mf">0.50</span>
-    <span class="n">ci</span><span class="p">,</span> <span class="n">cj</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s2">"coord_i"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"coord_j"</span><span class="p">]</span>
-    <span class="n">view</span><span class="o">.</span><span class="n">addCylinder</span><span class="p">(</span>
-        <span class="p">{</span>
-            <span class="s2">"start"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">ci</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">ci</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"z"</span><span class="p">:</span> <span class="n">ci</span><span class="p">[</span><span class="mi">2</span><span class="p">]},</span>
-            <span class="s2">"end"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">cj</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">cj</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"z"</span><span class="p">:</span> <span class="n">cj</span><span class="p">[</span><span class="mi">2</span><span class="p">]},</span>
-            <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.09</span><span class="p">,</span>
-            <span class="s2">"color"</span><span class="p">:</span> <span class="n">color</span><span class="p">,</span>
-            <span class="s2">"opacity"</span><span class="p">:</span> <span class="n">opacity</span><span class="p">,</span>
-        <span class="p">}</span>
-    <span class="p">)</span>
-    <span class="n">displayed</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="c1"># Add contact cylinders — cap at 400 for performance</span>
+    <span class="n">displayed</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">contacts</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">displayed</span> <span class="o">&gt;=</span> <span class="mi">400</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s2">"distance"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mf">6.0</span><span class="p">:</span>
+            <span class="n">color</span><span class="p">,</span> <span class="n">opacity</span> <span class="o">=</span> <span class="s2">"#e63946"</span><span class="p">,</span> <span class="mf">0.75</span>
+        <span class="k">elif</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mf">7.0</span><span class="p">:</span>
+            <span class="n">color</span><span class="p">,</span> <span class="n">opacity</span> <span class="o">=</span> <span class="s2">"#f4a261"</span><span class="p">,</span> <span class="mf">0.65</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">color</span><span class="p">,</span> <span class="n">opacity</span> <span class="o">=</span> <span class="s2">"#ffd166"</span><span class="p">,</span> <span class="mf">0.50</span>
+        <span class="n">ci</span><span class="p">,</span> <span class="n">cj</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s2">"coord_i"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"coord_j"</span><span class="p">]</span>
+        <span class="n">view</span><span class="o">.</span><span class="n">addCylinder</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"start"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">ci</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">ci</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"z"</span><span class="p">:</span> <span class="n">ci</span><span class="p">[</span><span class="mi">2</span><span class="p">]},</span>
+                <span class="s2">"end"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">cj</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">cj</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"z"</span><span class="p">:</span> <span class="n">cj</span><span class="p">[</span><span class="mi">2</span><span class="p">]},</span>
+                <span class="s2">"radius"</span><span class="p">:</span> <span class="mf">0.09</span><span class="p">,</span>
+                <span class="s2">"color"</span><span class="p">:</span> <span class="n">color</span><span class="p">,</span>
+                <span class="s2">"opacity"</span><span class="p">:</span> <span class="n">opacity</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="n">displayed</span> <span class="o">+=</span> <span class="mi">1</span>
 
-<span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#1a1a2e"</span><span class="p">)</span>
-<span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Displaying </span><span class="si">{</span><span class="n">displayed</span><span class="si">}</span><span class="s2"> contacts. Rotate with mouse — the protein core glows!"</span><span class="p">)</span>
-<span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">setBackgroundColor</span><span class="p">(</span><span class="s2">"#1a1a2e"</span><span class="p">)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Displaying </span><span class="si">{</span><span class="n">displayed</span><span class="si">}</span><span class="s2"> contacts. Rotate with mouse — the protein core glows!"</span><span class="p">)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"(3D viewer skipped: py3Dmol is not installed.)"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3">view = py3Dmol.view(width=900, height=520)
-view.addModel(pdb_str, "pdb")
-view.setStyle({"cartoon": {"color": "#c0c0c0", "opacity": 0.45}})
+<div class="clipboard-copy-txt" id="cell-3">if HAS_PY3DMOL:
+    view = py3Dmol.view(width=900, height=520)
+    view.addModel(pdb_str, "pdb")
+    view.setStyle({"cartoon": {"color": "#c0c0c0", "opacity": 0.45}})
 
-# Add Cα spheres for visual anchoring
-view.addStyle({"atom": "CA"}, {"sphere": {"radius": 0.28, "color": "#e0e0e0", "opacity": 0.6}})
+    # Add Cα spheres for visual anchoring
+    view.addStyle({"atom": "CA"}, {"sphere": {"radius": 0.28, "color": "#e0e0e0", "opacity": 0.6}})
 
-# Add contact cylinders — cap at 400 for performance
-displayed = 0
-for c in contacts:
-    if displayed &gt;= 400:
-        break
-    d = c["distance"]
-    if d &lt; 6.0:
-        color, opacity = "#e63946", 0.75
-    elif d &lt; 7.0:
-        color, opacity = "#f4a261", 0.65
-    else:
-        color, opacity = "#ffd166", 0.50
-    ci, cj = c["coord_i"], c["coord_j"]
-    view.addCylinder(
-        {
-            "start": {"x": ci[0], "y": ci[1], "z": ci[2]},
-            "end": {"x": cj[0], "y": cj[1], "z": cj[2]},
-            "radius": 0.09,
-            "color": color,
-            "opacity": opacity,
-        }
-    )
-    displayed += 1
+    # Add contact cylinders — cap at 400 for performance
+    displayed = 0
+    for c in contacts:
+        if displayed &gt;= 400:
+            break
+        d = c["distance"]
+        if d &lt; 6.0:
+            color, opacity = "#e63946", 0.75
+        elif d &lt; 7.0:
+            color, opacity = "#f4a261", 0.65
+        else:
+            color, opacity = "#ffd166", 0.50
+        ci, cj = c["coord_i"], c["coord_j"]
+        view.addCylinder(
+            {
+                "start": {"x": ci[0], "y": ci[1], "z": ci[2]},
+                "end": {"x": cj[0], "y": cj[1], "z": cj[2]},
+                "radius": 0.09,
+                "color": color,
+                "opacity": opacity,
+            }
+        )
+        displayed += 1
 
-view.setBackgroundColor("#1a1a2e")
-view.zoomTo()
-print(f"Displaying {displayed} contacts. Rotate with mouse — the protein core glows!")
-view.show()</div>
+    view.setBackgroundColor("#1a1a2e")
+    view.zoomTo()
+    print(f"Displaying {displayed} contacts. Rotate with mouse — the protein core glows!")
+    view.show()
+else:
+    print("(3D viewer skipped: py3Dmol is not installed.)")</div>
 </div>
 </div>
 </div>
