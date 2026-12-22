@@ -7031,9 +7031,12 @@ print("NOE HarmonicBondForce added to system!")</div>
 <span class="n">simulation</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">modeller</span><span class="o">.</span><span class="n">topology</span><span class="p">,</span> <span class="n">system</span><span class="p">,</span> <span class="n">integrator</span><span class="p">)</span>
 <span class="n">simulation</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">setPositions</span><span class="p">(</span><span class="n">modeller</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span>
 
-<span class="c1"># Minimize energy first to resolve clashes</span>
+<span class="c1"># Minimize energy first to resolve clashes. 100 iterations was not always</span>
+<span class="c1"># enough: about 3 runs in 100 on a single-precision GPU platform (OpenCL)</span>
+<span class="c1"># ended minimization at a higher energy than they started, and the first</span>
+<span class="c1"># dynamics steps then blew the coordinates up. 1000 iterations removed it.</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Minimizing initial clashes..."</span><span class="p">)</span>
-<span class="n">simulation</span><span class="o">.</span><span class="n">minimizeEnergy</span><span class="p">(</span><span class="n">maxIterations</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">simulation</span><span class="o">.</span><span class="n">minimizeEnergy</span><span class="p">(</span><span class="n">maxIterations</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 
 <span class="c1"># Setup a reporter to capture the folding trajectory into a multi-model PDB</span>
 <span class="n">trajectory_path</span> <span class="o">=</span> <span class="s2">"folding_trajectory.pdb"</span>
@@ -7053,9 +7056,12 @@ integrator = mm.LangevinMiddleIntegrator(
 simulation = app.Simulation(modeller.topology, system, integrator)
 simulation.context.setPositions(modeller.positions)
 
-# Minimize energy first to resolve clashes
+# Minimize energy first to resolve clashes. 100 iterations was not always
+# enough: about 3 runs in 100 on a single-precision GPU platform (OpenCL)
+# ended minimization at a higher energy than they started, and the first
+# dynamics steps then blew the coordinates up. 1000 iterations removed it.
 print("Minimizing initial clashes...")
-simulation.minimizeEnergy(maxIterations=100)
+simulation.minimizeEnergy(maxIterations=1000)
 
 # Setup a reporter to capture the folding trajectory into a multi-model PDB
 trajectory_path = "folding_trajectory.pdb"
