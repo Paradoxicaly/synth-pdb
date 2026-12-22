@@ -44,6 +44,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   atom count of ensembles returned by `PeptideGenerator.generate_ensemble()`.
 
 ### Fixed
+- **Quality-filter Ramachandran features used the old polygons** (#53). The
+  validator has judged phi/psi against MolProbity's residue-specific Top8000
+  contours since 2.4.0, but `extract_quality_features` still tested every
+  residue against hand-drawn "General" polygons with no left-handed or bridge
+  region, so the classifier saw ordinary glycine and left-handed residues as
+  outliers. The features now come from `PDBValidator.get_ramachandran_statistics()`,
+  the same contours and chain-break handling validation uses. The bundled
+  classifier was retrained, so quality scores can change for the same
+  structure.
 - **29 Colab badges pointed at a branch that does not exist.** The badges
   embedded in the tutorial notebooks used `elkins/synth-pdb/blob/main`, and
   this repository has no `main` branch, so Colab had nothing to open. All 37
