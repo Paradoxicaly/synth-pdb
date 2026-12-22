@@ -5862,18 +5862,21 @@ app can take up to a minute to wake if nobody has used it recently.</p>
 <p>Its code is <a href="https://github.com/elkins-lab/synth-pdb/blob/master/demo/streamlit_app.py"><code>demo/streamlit_app.py</code></a>,
 so you can also run it locally or host your own copy, as described below.</p>
 <h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
+<p>Settings live in the sidebar (on a phone, open it with the arrow at the top left). The
+page builds a structure as soon as it opens, so there is always something to look at.</p>
 <ul>
 <li><strong>Generate</strong>: build a structure from a sequence, a conformation preset or per-region
-  structure, and a seed. The page shows it in a 3D viewer, offers the PDB file for
-  download, and validates it (violations, notes, Ramachandran and rotamer statistics).
-  It also shows the <code>synth-pdb</code> command that rebuilds the same coordinates, so anything
-  you make in the browser can be reproduced from the terminal.</li>
+  structure, and a seed. It appears in a 3D viewer with cartoon, stick and sphere styles,
+  coloured N-to-C, by secondary structure or by chain, and you can download the PDB file.</li>
+<li><strong>Validation</strong>: violations, notes, and Ramachandran and rotamer statistics.</li>
 <li><strong>NMR data</strong>: predicted backbone chemical shifts as a table and CSV file, and synthetic
   NOE distance restraints as a NEF file (see the <a href="../../guides/nmr-spectroscopists/">NMR guide</a>), with an adjustable
   distance cutoff.</li>
-<li><strong>Stress tests</strong>: inputs at the edge of what the generator handles, such as a
-  tryptophan helix with maximal torsion noise or a D-amino acid peptide, to see what the
-  validator catches.</li>
+<li><strong>Reproduce</strong>: the <code>synth-pdb</code> command that rebuilds the same coordinates, so anything
+  you make in the browser can be reproduced from the terminal.</li>
+<li><strong>Stress tests</strong>: the sidebar's <strong>Start from</strong> menu loads inputs at the edge of what the
+  generator handles, such as a tryptophan helix with maximal torsion noise or a D-amino
+  acid peptide, to see what the validator catches.</li>
 </ul>
 <p>Energy minimization and cyclic peptides need <a href="https://openmm.org">OpenMM</a>. The demo's
 requirements include it; if it isn't installed, those options are switched off. Sequences
