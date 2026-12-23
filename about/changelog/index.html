@@ -5651,8 +5651,30 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#260-2026-12-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [2.6.0] - 2026-12-22
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[2.6.0] - 2026-12-22">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade notes
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#added" class="md-nav__link">
@@ -5670,17 +5692,6 @@
     <span class="md-ellipsis">
       
         Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#upgrade-notes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Upgrade notes
       
     </span>
   </a>
@@ -7481,8 +7492,30 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#260-2026-12-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [2.6.0] - 2026-12-22
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[2.6.0] - 2026-12-22">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade notes
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#added" class="md-nav__link">
@@ -7500,17 +7533,6 @@
     <span class="md-ellipsis">
       
         Changed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#upgrade-notes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Upgrade notes
       
     </span>
   </a>
@@ -9202,6 +9224,29 @@
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="260-2026-12-22">[2.6.0] - 2026-12-22<a class="headerlink" href="#260-2026-12-22" title="Permanent link">&para;</a></h2>
+<h3 id="upgrade-notes">Upgrade notes<a class="headerlink" href="#upgrade-notes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Some seeded output changes.</strong> The same seed and settings can give
+  different files from 2.5.0 in these cases:</li>
+<li>Batched peptide structures contain one additional atom (<code>OXT</code>) per chain,
+    in both backbone-only and full-atom modes. This also changes the atom
+    count of ensembles returned by <code>PeptideGenerator.generate_ensemble()</code>.</li>
+<li>A compact cluster of three or more cysteines yields fewer <code>SSBOND</code>
+    records, because each cysteine now forms at most one disulfide.</li>
+<li>Multi-chain structures generated with <code>cap_termini=True</code> get ACE and NME
+    caps on every chain, not just chain A.</li>
+<li>Distances and angles from <code>compute_6d_orientations</code> change for residues
+    without a C-beta, such as glycine.</li>
+<li>The bundled quality classifier was retrained, so quality scores can change
+    for the same structure.</li>
+<li><strong><code>synth_pdb.data.RAMACHANDRAN_POLYGONS</code> is gone.</strong> Use
+  <code>PDBValidator.get_ramachandran_statistics()</code> to classify phi/psi against the
+  Top8000 contours.</li>
+<li><strong><code>validate_all()</code> now checks <code>SSBOND</code> records,</strong> so <code>--guarantee-valid</code> and
+  <code>--best-of-N</code> can reject structures that 2.5.0 accepted.</li>
+<li>The web demo and the <code>gui</code> extra now need Streamlit 1.40 or later.</li>
+</ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong><code>PDBValidator.validate_disulfides()</code></strong> checks that <code>SSBOND</code> records describe
@@ -9243,12 +9288,6 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   style and colour controls, and validation, NMR data and the reproduce command are
   tabs below it. The stress tests moved to the sidebar's <strong>Start from</strong> menu. The demo
   and the <code>gui</code> extra now need Streamlit 1.40 or later.</li>
-</ul>
-<h3 id="upgrade-notes">Upgrade notes<a class="headerlink" href="#upgrade-notes" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Batched peptide structures now contain one additional atom (<code>OXT</code>) per
-  chain, in both backbone-only and full-atom modes. This also changes the
-  atom count of ensembles returned by <code>PeptideGenerator.generate_ensemble()</code>.</li>
 </ul>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
 <ul>
