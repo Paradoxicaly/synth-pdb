@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/check_release_build.sh`. The `setup.py` shim and the `requirements.txt`
   that only ran `pip install -e .[dev]` were removed; install with
   `pip install -e ".[dev]"`.
+### Fixed
+- **`--output` file extensions choose the format.** Without `--format`, a name
+  ending in `.cif` or `.bcif` now writes that format; it used to write PDB text
+  into the file. An explicit `--format` that contradicts the extension is kept,
+  with a warning.
 
 ## [2.6.0] - 2026-12-22
 

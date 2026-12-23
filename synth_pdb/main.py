@@ -179,6 +179,25 @@ def _parse_disulfides(value: str) -> list[tuple[int, int]]:
     return pairs
 
 
+def _resolve_output_format(requested: str | None, output: str | None) -> str:
+    """Return the format to write: ``--format`` if given, else from the file name.
+
+    An explicit ``--format`` that contradicts the extension is kept, with a warning.
+    """
+    extension = os.path.splitext(output or "")[1].lower().lstrip(".")
+    from_name = extension if extension in ("pdb", "cif", "bcif") else None
+    if requested is None:
+        return from_name or "pdb"
+    if from_name and from_name != requested:
+        logger.warning(
+            "--format %s does not match the extension of %s; writing %s.",
+            requested,
+            output,
+            requested.upper(),
+        )
+    return requested
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the ``synth-pdb`` command-line parser.
 
@@ -214,9 +233,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--format",
         type=str,
-        default="pdb",
+        default=None,
         choices=["pdb", "cif", "bcif"],
-        help="Output file format (pdb, cif, bcif). Default: pdb.",
+        help="Output file format. Default: taken from the --output extension "
+        "(.cif or .bcif), otherwise pdb.",
     )
     parser.add_argument(
         "--log-level",
@@ -885,6 +905,8 @@ def main() -> None:
             except Exception as e:
                 print(f"Failed to process natural language prompt: {e}", file=sys.stderr)
                 sys.exit(1)
+
+    args.format = _resolve_output_format(args.format, args.output)
 
     if args.prompt:
         logger.info("Successfully translated prompt into command-line arguments.")
