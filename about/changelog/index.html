@@ -9278,6 +9278,19 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   Plotly figures rather than suppressed ones, <code>test_notebooks_colab.yml</code> also
   re-runs the rendered notebooks that branch on <code>CI</code> with it blank, so both
   paths are checked before a deploy takes one.</li>
+<li><strong><code>--disulfides</code> names the cysteine pairs to bond.</strong> During <code>--minimize</code>,
+  pairs such as <code>--disulfides 6-20,14-31,33-42</code> get the bonding restraint
+  whatever their starting distance, so the result no longer depends on the
+  starting coil. The API takes the same pairs as
+  <code>generate_pdb_content(..., disulfides=[(6, 20), (14, 31), (33, 42)])</code>.
+  Without the option, pairs are still detected automatically by sulfur
+  proximity, while <code>disulfides=[]</code> bonds nothing and suppresses that
+  detection. The SSBOND records list exactly the named pairs that formed,
+  and the numbering follows capped termini. Invalid pairs (not cysteines,
+  out of range, a residue named twice) fail with a clear error before
+  generation starts, and a named pair that does not form because
+  minimization failed raises an error naming the pair instead of
+  returning a structure with SSBOND records for a bond that never formed.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
