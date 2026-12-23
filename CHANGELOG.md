@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/check_release_build.sh`. The `setup.py` shim and the `requirements.txt`
   that only ran `pip install -e .[dev]` were removed; install with
   `pip install -e ".[dev]"`.
+### Fixed
+- **NMR, CD, coupling and MSA files no longer overwrite the structure.** With an
+  `--output` name that does not end in `.pdb`, such as `x.cif`, options like
+  `--gen-nef` and `--gen-couplings` wrote their file over the structure file. They
+  now write `x.nef`, `x_j.csv` and so on, as they do for `x.pdb`.
 
 ## [2.6.0] - 2026-12-22
 
