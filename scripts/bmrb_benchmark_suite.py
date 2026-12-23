@@ -24,7 +24,7 @@ BENCHMARK_PAIRS = [
 ]
 
 
-def run_large_scale_benchmark(cache_dir: str = "artifacts/benchmark_cache") -> None:
+def run_large_scale_benchmark(cache_dir: str = "tests/data/experimental") -> None:
     """Run chemical shift benchmarks across multiple BMRB entries."""
     if not os.path.exists(cache_dir):
         os.makedirs(cache_dir)

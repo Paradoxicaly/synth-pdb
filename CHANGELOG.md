@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Tidied the repository root. `incubator/` moved to `examples/incubator/`, the
+  experimental PDB files used by tests moved from `artifacts/benchmark_cache/` to
+  `tests/data/experimental/`, and `publish.sh` moved to
+  `scripts/check_release_build.sh`. The `setup.py` shim and the `requirements.txt`
+  that only ran `pip install -e .[dev]` were removed; install with
+  `pip install -e ".[dev]"`.
+
 ## [2.6.0] - 2026-12-22
 
 ### Upgrade notes

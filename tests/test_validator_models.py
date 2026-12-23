@@ -50,7 +50,7 @@ def test_atom_array_stack_uses_the_requested_model() -> None:
 
 
 def test_keeps_only_the_first_alternate_location() -> None:
-    text = (EXAMPLES.parent / "artifacts" / "benchmark_cache" / "1CYO.pdb").read_text()
+    text = (EXAMPLES.parent / "tests" / "data" / "experimental" / "1CYO.pdb").read_text()
     records = [l for l in text.splitlines() if l.startswith(("ATOM", "HETATM"))]
     v = PDBValidator(pdb_content=text)
     keys = [

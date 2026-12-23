@@ -11,7 +11,7 @@ Releases are versioned from Git tags with `setuptools_scm` and published to PyPI
 
 ```bash
 python -m pip install build twine
-./publish.sh
+./scripts/check_release_build.sh
 ```
 
 The helper builds both the wheel and source distribution and runs `twine check` on them. This supplements CI; it does not replace the test suite or a clean-install smoke check.
@@ -60,7 +60,7 @@ PyPI uploads are immutable: a file cannot be replaced with another file under th
 
 ## TestPyPI
 
-The current GitHub Actions workflow publishes to production PyPI only. TestPyPI is optional and is not configured by `publish.sh`. If a TestPyPI release is needed, configure a separate Trusted Publisher for TestPyPI and a dedicated workflow/environment; do not reuse production credentials or manually upload with a long-lived token.
+The current GitHub Actions workflow publishes to production PyPI only. TestPyPI is optional and is not configured by `scripts/check_release_build.sh`. If a TestPyPI release is needed, configure a separate Trusted Publisher for TestPyPI and a dedicated workflow/environment; do not reuse production credentials or manually upload with a long-lived token.
 
 ## References
 
