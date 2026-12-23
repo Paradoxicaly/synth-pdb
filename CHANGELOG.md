@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/check_release_build.sh`. The `setup.py` shim and the `requirements.txt`
   that only ran `pip install -e .[dev]` were removed; install with
   `pip install -e ".[dev]"`.
+### Fixed
+- **Random coils avoid the real carbonyl oxygen.** The check that keeps a coil
+  from crossing itself predicted each O at a fixed N-CA-C-O dihedral of 180
+  degrees instead of psi + 180, up to about 2 A from where it ends up. The same
+  seed can give a different random coil from 2.6.0.
 
 ## [2.6.0] - 2026-12-22
 
