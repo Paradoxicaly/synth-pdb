@@ -65,7 +65,9 @@ from .data import (
     BOND_LENGTH_CA_C,
     BOND_LENGTH_N_CA,
     BOND_LENGTH_N_H,
+    D_TO_L_MAPPING,
     L_TO_D_MAPPING,
+    LEGACY_D_CODES,
     NON_STANDARD_RESIDUES,
     ONE_TO_THREE_LETTER_CODE,
     RAMACHANDRAN_PRESETS,
@@ -694,7 +696,8 @@ def _get_sequence(
             # EDUCATIONAL NOTE - Polyglot Input Handling:
             # We support both string-based (1-letter/3-letter) and list-based inputs.
             # Structured lists are typically produced by internal random walk generators.
-            return [str(s).upper() for s in user_sequence_str]
+            names = [str(s).upper() for s in user_sequence_str]
+            return [LEGACY_D_CODES.get(name, name) for name in names]
 
         user_sequence_str_upper = user_sequence_str.upper()
         if "-" in user_sequence_str_upper:
@@ -743,6 +746,7 @@ def _get_sequence(
             # Final validation and cleanup
             final_sequence = []
             for aa in amino_acids:
+                aa = LEGACY_D_CODES.get(aa, aa)
                 # Normalize D- moieties to 'D-ALA' format
                 if aa.startswith("D") and not aa.startswith("D-") and len(aa) == 4:
                     base_aa = aa[1:]
@@ -755,6 +759,8 @@ def _get_sequence(
                 final_sequence.append(aa)
 
             return final_sequence
+        elif user_sequence_str_upper in LEGACY_D_CODES:
+            return [LEGACY_D_CODES[user_sequence_str_upper]]
         elif len(user_sequence_str_upper) == 3 and user_sequence_str_upper in ALL_VALID_AMINO_ACIDS:
             # It's a single 3-letter amino acid code
             return [user_sequence_str_upper]
@@ -1682,9 +1688,8 @@ def _build_peptide_chains(
                 template_res_name = res_name
                 if res_name in ["HID", "HIE", "HIP"]:
                     template_res_name = "HIS"
-                elif res_name in L_TO_D_MAPPING.values():
-                    d_to_l = {v: k for k, v in L_TO_D_MAPPING.items()}
-                    template_res_name = d_to_l[res_name]
+                elif res_name in D_TO_L_MAPPING:
+                    template_res_name = D_TO_L_MAPPING[res_name]
 
                 # DATA INTEGRITY - Template Caching:
                 # Fetching residue templates via struc.info.residue() is expensive.
