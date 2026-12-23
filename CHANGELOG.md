@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/check_release_build.sh`. The `setup.py` shim and the `requirements.txt`
   that only ran `pip install -e .[dev]` were removed; install with
   `pip install -e ".[dev]"`.
+### Added
+- **`SOURCE_DATE_EPOCH` sets the date in the PDB `HEADER` record,** so seeded files
+  are identical on different days. An invalid value is ignored with a warning.
 
 ## [2.6.0] - 2026-12-22
 
