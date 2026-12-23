@@ -60,6 +60,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Plotly figures rather than suppressed ones, `test_notebooks_colab.yml` also
   re-runs the rendered notebooks that branch on `CI` with it blank, so both
   paths are checked before a deploy takes one.
+- **`--disulfides` names the cysteine pairs to bond.** During `--minimize`,
+  pairs such as `--disulfides 6-20,14-31,33-42` get the bonding restraint
+  whatever their starting distance, so the result no longer depends on the
+  starting coil. The API takes the same pairs as
+  `generate_pdb_content(..., disulfides=[(6, 20), (14, 31), (33, 42)])`.
+  Without the option, pairs are still detected automatically by sulfur
+  proximity, while `disulfides=[]` bonds nothing and suppresses that
+  detection. The SSBOND records list exactly the named pairs that formed,
+  and the numbering follows capped termini. Invalid pairs (not cysteines,
+  out of range, a residue named twice) fail with a clear error before
+  generation starts, and a named pair that does not form because
+  minimization failed raises an error naming the pair instead of
+  returning a structure with SSBOND records for a bond that never formed.
 
 ### Changed
 - **The web demo was redesigned.** Its 3D view embedded the notebook viewer, with a
