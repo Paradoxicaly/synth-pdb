@@ -24,9 +24,9 @@ from synth_pdb.validator import PDBValidator
 ROOT = Path(__file__).resolve().parents[1]
 CRYSTAL = [
     "examples/1UBQ.pdb",
-    "artifacts/benchmark_cache/1PGB.pdb",
+    "tests/data/experimental/1PGB.pdb",
     "examples/3E0H.pdb",
-    "artifacts/benchmark_cache/1D3Z.pdb",
+    "tests/data/experimental/1D3Z.pdb",
 ]
 
 

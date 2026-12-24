@@ -24,7 +24,7 @@ This document serves as a roadmap and brainstorming space for experimental, high
 *   **Secondary Candidate: TDP-43 C-terminal Domain**
     *   **Sequence:** `GNWGNQGSGNSNYGSGGSGNDQNQSGNSNYGSGGSGNDQNQSGNSNY`
     *   **Context:** Involved in ALS; extreme low-complexity disordered region.
-*   **Current Status:** 🛠️ Active Development (See `examples/interactive_tutorials/idp_ensemble_validation.ipynb` and `incubator/dark_proteome/`).
+*   **Current Status:** 🛠️ Active Development (See `examples/interactive_tutorials/idp_ensemble_validation.ipynb` and `examples/incubator/dark_proteome/`).
 
 ---
 
@@ -39,7 +39,7 @@ This document serves as a roadmap and brainstorming space for experimental, high
 *   **Orphan Protein Candidate: Human APELA (O95782)**
     *   **Sequence:** `MKPMPFHLTLLLFLLVLLSPLLLSLAPAMAGSPSFPRRSRLPDLHPCL`
     *   **Context:** Human orphan protein with no known homologs; blind spot for MSA-based AI tools.
-*   **Current Status:** 🧪 Prototype Stage (See `incubator/dark_proteome/`).
+*   **Current Status:** 🧪 Prototype Stage (See `examples/incubator/dark_proteome/`).
 
 ---
 
@@ -194,7 +194,7 @@ This document serves as a roadmap and brainstorming space for experimental, high
 ## 📝 How to Contribute an Exploration
 1.  **Draft a Vision**: Define the "What If?".
 2.  **Define the Gap**: Why can't traditional tools do this easily?
-3.  **Code a Prototype**: Add a script in a subfolder within `/incubator/`.
+3.  **Code a Prototype**: Add a script in a subfolder within `/examples/incubator/`.
 4.  **Validate & Graduate**: If the idea proves stable and useful, it "graduates" to the core `examples/` directory.
 
 ---
@@ -204,4 +204,4 @@ This document serves as a roadmap and brainstorming space for experimental, high
 
 *   **The Scientific Gap:** Most therapeutic peptides and many biological systems (post-translational modifications, expanded genetic codes) use residues that aren't in the standard 20. Current tools often require complex manual setup for each new residue.
 *   **The `synth-pdb` Angle:** By generalizing the NeRF backbone logic and implementing a custom residue template loader, we can generate structures with arbitrary chemistry at high speed.
-*   **Current Status:** 💡 Concept Stage (See `incubator/ncaa_roadmap.md`).
+*   **Current Status:** 💡 Concept Stage (See `examples/incubator/ncaa_roadmap.md`).

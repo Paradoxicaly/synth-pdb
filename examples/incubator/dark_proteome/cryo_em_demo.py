@@ -22,7 +22,7 @@ print(f"Simulating 3D Density Map at {resolution}Å resolution...")
 stack = batch.to_stack()
 density, origin = generate_density_map(stack, resolution=resolution, grid_spacing=1.0)
 
-output_path = "incubator/dark_proteome/ubiquitin_thermal_ensemble.mrc"
+output_path = "examples/incubator/dark_proteome/ubiquitin_thermal_ensemble.mrc"
 save_mrc_file(output_path, density, origin, spacing=1.0)
 
 print(f"Successfully generated Cryo-EM density map at: {os.path.abspath(output_path)}")

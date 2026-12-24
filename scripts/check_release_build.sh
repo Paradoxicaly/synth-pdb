@@ -5,12 +5,12 @@
 set -euo pipefail
 
 if [[ $# -gt 0 ]]; then
-    echo "Usage: ./publish.sh" >&2
+    echo "Usage: scripts/check_release_build.sh" >&2
     echo "This helper validates a build only; create a GitHub Release to publish." >&2
     exit 2
 fi
 
-REPO_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+REPO_DIR="$(cd -- "$(dirname -- "$0")/.." && pwd)"
 cd "$REPO_DIR"
 
 CHECK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/synth-pdb-release.XXXXXX")"
