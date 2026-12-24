@@ -19,6 +19,7 @@ import numpy as np
 from .decoys import DecoyGenerator
 from .generator import generate_pdb_content
 from .pdb_utils import assemble_pdb_content, extract_atomic_content, extract_header_records
+from .physics import DisulfideNotFormedError, InvalidDisulfideError
 from .validator import PDBValidator
 from .viewer import view_structure_in_browser
 
@@ -386,7 +387,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=_parse_disulfides,
         default=None,
         metavar="PAIRS",
-        help="Name the cysteine pairs to bond during minimization, as comma-separated residue pairs, for example 6-20,14-31,33-42. Named pairs are bonded whatever their starting distance. Implies --minimize. Without this option, pairs are detected automatically by sulfur proximity.",
+        help="Name the cysteine pairs to bond during minimization, as comma-separated residue pairs, for example 6-20,14-31,33-42. Named pairs are bonded whatever their starting distance. Implies --minimize. Without this option, pairs are detected automatically by sulfur proximity. If a named pair does not close, a single run fails; under `--guarantee-valid` or `--best-of-N` that attempt is excluded and the next seed is tried.",
     )
     parser.add_argument(
         "--forcefield",
@@ -1468,6 +1469,36 @@ def main() -> None:
                 final_warnings = current_warnings
                 break
 
+        except DisulfideNotFormedError as e:
+            # A valid pair that did not close is seed-dependent: under a
+            # retry mode it fails this attempt, not the run. A single
+            # generation keeps the old behaviour and exits.
+            if not (args.guarantee_valid or args.best_of_N > 1):
+                logger.error("Error processing sequence during generation: %s", e)
+                sys.exit(1)
+            pair = f"{e.pair[0]}-{e.pair[1]}" if e.pair else "unknown"
+            distance = (
+                f"final SG-SG distance {e.distance:.2f} A"
+                if e.distance is not None
+                else "no final SG-SG distance"
+            )
+            logger.warning(
+                "Attempt %s/%s excluded: named disulfide pair %s did not " "close (%s). %s",
+                attempt_num,
+                generation_attempts,
+                pair,
+                distance,
+                (
+                    "Retrying with the next seed."
+                    if attempt_num < generation_attempts
+                    else "No attempts left."
+                ),
+            )
+            continue
+        except InvalidDisulfideError as e:
+            # No seed can fix an invalid pair, so do not burn attempts on it.
+            logger.error("Error processing sequence during generation: %s", e)
+            sys.exit(1)
         except (ValueError, TypeError, RuntimeError, Exception) as e:
             logger.error("Error processing sequence during generation: %s", e)
             sys.exit(1)
