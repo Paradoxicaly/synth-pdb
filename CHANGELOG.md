@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that only ran `pip install -e .[dev]` were removed; install with
   `pip install -e ".[dev]"`.
 ### Upgrade notes
+- **A `--format` that contradicts the `--output` extension is now an error.** For
+  example, `--format pdb --output x.cif` used to write PDB text to `x.cif`. Drop
+  `--format`, or change the file name.
 - **Four D-residues have new names in output files.** D-Asn, D-Met, D-Phe and D-Ser
   are now written as `DSG`, `MED`, `DPN` and `DSN`, their codes in the PDB's
   Chemical Component Dictionary, instead of `DAN`, `DME`, `DPH` and `DSE`, which
@@ -35,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--output` name that does not end in `.pdb`, such as `x.cif`, options like
   `--gen-nef` and `--gen-couplings` wrote their file over the structure file. They
   now write `x.nef`, `x_j.csv` and so on, as they do for `x.pdb`.
+- --format now follows the --output extension. --output x.cif without --format writes mmCIF instead of PDB text in a .cif file (likewise .bcif/.pdb); with neither, the default stays pdb. An explicit --format that contradicts the extension is an error rather than silently writing the wrong format (#93).
 
 ## [2.6.0] - 2026-12-22
 
