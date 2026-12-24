@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`SOURCE_DATE_EPOCH` sets the date in the PDB `HEADER` record,** so seeded files
+  are identical on different days. An invalid value is ignored with a warning.
+
 ### Changed
 - Tidied the repository root. `incubator/` moved to `examples/incubator/`, the
   experimental PDB files used by tests moved from `artifacts/benchmark_cache/` to

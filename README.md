@@ -25,6 +25,7 @@ benchmarks.**
 
 - **Known ground truth.** Every structure comes from parameters you chose. With `--seed`,
   the same command and version give the same file, and each PDB header records both.
+  The header also has today's date; set `SOURCE_DATE_EPOCH` to fix it.
 - **Fine-grained control.** Set the sequence, per-region secondary structure (helix, strand,
   PPII, β-turns), D-amino acids, head-to-tail cyclization, disulfides, metal sites and
   phosphorylation.
