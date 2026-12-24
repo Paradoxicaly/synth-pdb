@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/check_release_build.sh`. The `setup.py` shim and the `requirements.txt`
   that only ran `pip install -e .[dev]` were removed; install with
   `pip install -e ".[dev]"`.
+### Upgrade notes
+- **Four D-residues have new names in output files.** D-Asn, D-Met, D-Phe and D-Ser
+  are now written as `DSG`, `MED`, `DPN` and `DSN`, their codes in the PDB's
+  Chemical Component Dictionary, instead of `DAN`, `DME`, `DPH` and `DSE`, which
+  name other compounds. Files and sequences with the old codes are still read.
+  This also removes false close contacts between bonded atoms of these residues
+  from validation reports.
+
 ### Fixed
 - **Random coils avoid the real carbonyl oxygen.** The check that keeps a coil
   from crossing itself predicted each O at a fixed N-CA-C-O dihedral of 180
