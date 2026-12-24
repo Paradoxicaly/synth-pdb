@@ -179,6 +179,18 @@ def _parse_disulfides(value: str) -> list[tuple[int, int]]:
     return pairs
 
 
+def _side_file_path(output_filename: str, suffix: str) -> str:
+    """Return the path of a file written next to the structure, such as ``x.nef``.
+
+    A structure extension is replaced by ``suffix``. Any other name keeps its ending,
+    so the result never equals ``output_filename``.
+    """
+    root, extension = os.path.splitext(output_filename)
+    if extension.lower() in (".pdb", ".cif", ".bcif", ".mmcif", ".ent"):
+        return root + suffix
+    return output_filename + suffix
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the ``synth-pdb`` command-line parser.
 
@@ -1891,7 +1903,7 @@ def main() -> None:
 
                             nef_filename = args.nef_output
                             if not nef_filename:
-                                nef_filename = output_filename.replace(".pdb", ".nef")
+                                nef_filename = _side_file_path(output_filename, ".nef")
 
                             write_nef_file(nef_filename, seq_str, restraints)
                             logger.info(
@@ -1902,7 +1914,7 @@ def main() -> None:
                             if args.gen_pymol:
                                 from .visualization import generate_pymol_script
 
-                                pml_filename = output_filename.replace(".pdb", ".pml")
+                                pml_filename = _side_file_path(output_filename, ".pml")
                                 generate_pymol_script(
                                     os.path.basename(output_filename), restraints, pml_filename
                                 )
@@ -1925,7 +1937,7 @@ def main() -> None:
                             rates = calculate_relaxation_rates(
                                 structure, field_mhz=args.field, tau_m_ns=args.tumbling_time
                             )
-                            relax_filename = output_filename.replace(".pdb", "_relax.nef")
+                            relax_filename = _side_file_path(output_filename, "_relax.nef")
                             write_nef_relaxation(
                                 relax_filename, seq_str, rates, field_freq_mhz=args.field
                             )
@@ -1950,7 +1962,7 @@ def main() -> None:
 
                         shift_fn = args.shift_output
                         if not shift_fn and args.gen_shifts:
-                            shift_fn = output_filename.replace(".pdb", "_shifts.nef")
+                            shift_fn = _side_file_path(output_filename, "_shifts.nef")
 
                         if shift_fn:
                             from .nef_io import write_nef_chemical_shifts
@@ -2016,7 +2028,7 @@ def main() -> None:
                         from .cd_simulator import CDSimulator, validate_cd_against_literature
 
                         cd_sim = CDSimulator(structure)
-                        cd_plot = output_filename.replace(".pdb", "_cd.png")
+                        cd_plot = _side_file_path(output_filename, "_cd.png")
                         cd_sim.plot(save_path=cd_plot)
 
                         # Automated scientific validation against literature CD signatures.
@@ -2053,7 +2065,7 @@ def main() -> None:
                             flat_couplings.update(inner)
 
                         angles_list = calculate_torsion_angles(structure)
-                        cp_fn = args.coupling_output or output_filename.replace(".pdb", "_j.csv")
+                        cp_fn = args.coupling_output or _side_file_path(output_filename, "_j.csv")
                         with open(cp_fn, "w") as f:
                             f.write("res_id,residue,J_HN_HA\n")
                             for angle_data in angles_list:
@@ -2192,7 +2204,7 @@ def main() -> None:
                         msa_filename = (
                             args.output
                             if args.output and args.output.endswith(".fasta")
-                            else output_filename.replace(".pdb", ".fasta")
+                            else _side_file_path(output_filename, ".fasta")
                         )
                         with open(msa_filename, "w") as f:
                             for idx, sq in enumerate(sequences):
