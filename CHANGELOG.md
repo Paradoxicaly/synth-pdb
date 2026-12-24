@@ -22,6 +22,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   This also removes false close contacts between bonded atoms of these residues
   from validation reports.
 
+### Fixed
+- **Random coils avoid the real carbonyl oxygen.** The check that keeps a coil
+  from crossing itself predicted each O at a fixed N-CA-C-O dihedral of 180
+  degrees instead of psi + 180, up to about 2 A from where it ends up. The same
+  seed can give a different random coil from 2.6.0.
+
 ## [2.6.0] - 2026-12-22
 
 ### Upgrade notes
