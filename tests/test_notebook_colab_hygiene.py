@@ -18,6 +18,7 @@ instead, which is the only place the problem is visible outside Colab.
 
 from __future__ import annotations
 
+import ast
 import json
 import re
 import unittest
@@ -56,6 +57,19 @@ INSTALLS_OPENMM = re.compile(r"[!%]pip install[^\n]*(openmm|synth-pdb\[(physics|
 # package is importable from the working directory, and fail on Colab at the
 # first import.
 PIP_INSTALL = re.compile(r"[!%]pip install[^\n]*")
+
+# A placeholder that asks the reader to operate a widget before a graphic
+# appears. Harmless in a live notebook, meaningless on a published page.
+DEAD_CONTROL_PROMPT = re.compile(
+    r"[Mm]ove (?:the|a) (?:slider|control)[^\n\"']*?to load", re.IGNORECASE
+)
+
+# A call to Figure.show(), which is the path that needs a configured renderer.
+FIGURE_SHOW = re.compile(r"\bfig\w*\.show\s*\(")
+
+# pio.renderers.default = "<name>", however it is quoted.
+PLOTLY_RENDERER = re.compile(r"""pio\.renderers\.default\s*=\s*['\"]([^'\"]+)['\"]""")
+
 
 # An install that upgrades ipywidgets. Colab pins ipywidgets to match its own
 # widget manager; replacing it mid-session, with no kernel restart to follow,
@@ -113,6 +127,36 @@ def expected_repo_prefix() -> str:
             f"README.md should settle on one Colab repo and branch, found: {sorted(found)}"
         )
     return found.pop()
+
+
+def _in_colab_body_lines(source: str) -> set[int]:
+    """Line numbers inside the body of an ``if IN_COLAB:`` in ``source``.
+
+    Returns an empty set for a cell Python cannot parse, which is any cell
+    holding a bare ``!pip`` or ``%pip`` line.
+    """
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return set()
+    lines: set[int] = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.If):
+            continue
+        if not (isinstance(node.test, ast.Name) and node.test.id == "IN_COLAB"):
+            continue
+        for stmt in node.body:
+            lines.update(range(stmt.lineno, (stmt.end_lineno or stmt.lineno) + 1))
+    return lines
+
+
+def _prompts_only_under_in_colab(source: str) -> bool:
+    """Whether every prompt to move a control sits in an ``if IN_COLAB:`` body."""
+    guarded = _in_colab_body_lines(source)
+    if not guarded:
+        return False
+    starts = {source.count("\n", 0, m.start()) + 1 for m in DEAD_CONTROL_PROMPT.finditer(source)}
+    return starts <= guarded
 
 
 def iter_code(path: Path):
@@ -347,6 +391,81 @@ class TestColabWidgetHygiene(unittest.TestCase):
             sorted(offenders),
             "These cells rebuild a 3D viewer from a slider without "
             f"continuous_update=False: {sorted(offenders)}",
+        )
+
+
+class TestStaticRendering(unittest.TestCase):
+    """What a reader sees on the documentation site, where there is no kernel.
+
+    The docs workflow executes the notebooks in .github/rendered-notebooks.txt
+    and publishes their outputs. Two kinds of graphic do not survive that:
+
+    * A py3Dmol viewer written inside an ``ipywidgets.Output``. py3Dmol emits a
+      ``<script>`` that loads 3Dmol.js; inside an Output widget it is replayed
+      from saved widget state rather than executed, so the viewer stays on
+      py3Dmol's own "3Dmol.js failed to load" message.
+    * An ``ipywidgets.Image``. Its PNG travels as a binary buffer, and
+      nbconvert's embedded widget state carries no buffers at all, so the
+      widget publishes as an empty box.
+
+    Six tutorials once papered over the first case with a placeholder telling
+    the reader to move a slider -- on a static page, a slider with nothing
+    behind it. These tests keep that phrasing from coming back and keep a
+    Plotly renderer configured off Colab.
+    """
+
+    def test_a_prompt_to_move_a_control_is_guarded_by_in_colab(self) -> None:
+        """Such a prompt is helpful with a kernel and useless without one.
+
+        In Colab the slider works, so asking for the first move is right: it
+        avoids leaving a frozen duplicate of the first frame on the page. On
+        the published docs there is no kernel, so the same text asks the reader
+        to operate a control that cannot respond. The prompt therefore belongs
+        inside ``if IN_COLAB:``, with the ``else`` branch drawing the first
+        frame at cell level where nbconvert will keep it.
+        """
+        offenders = []
+        for path in NOTEBOOKS:
+            for index, source in iter_code(path):
+                if not DEAD_CONTROL_PROMPT.search(source):
+                    continue
+                if not _prompts_only_under_in_colab(source):
+                    offenders.append(f"{path.relative_to(REPO_ROOT)} cell {index}")
+        self.assertEqual(
+            [],
+            sorted(offenders),
+            "These cells ask the reader to move a control outside an IN_COLAB "
+            f"guard, so the prompt reaches the kernel-less docs page: {sorted(offenders)}",
+        )
+
+    def test_plotly_notebooks_set_a_renderer_off_colab(self) -> None:
+        """Setting a renderer only for Colab leaves the docs build with none.
+
+        ``fig.show()`` then falls back to Plotly's auto-detected default, which
+        under nbconvert produces no output, so the figure publishes as nothing.
+
+        Only ``show()`` is asked about, because only ``show()`` has a renderer
+        to get wrong. ``display(fig)`` emits Plotly's mimetype bundle
+        regardless of the renderer, and nbconvert does not render that bundle
+        at all, so such a figure never reaches the docs site whatever is
+        configured -- measured on nerf_geometry_lab.ipynb, whose published page
+        carries no Plotly markup. That is a separate gap, not an exemption:
+        setting a renderer would not fix it. Switching the call to ``show()``
+        would, and would then bring the notebook under this test.
+        """
+        offenders = []
+        for path in NOTEBOOKS:
+            full = "\n".join(source for _, source in iter_code(path))
+            if not FIGURE_SHOW.search(full):
+                continue
+            renderers = set(PLOTLY_RENDERER.findall(full))
+            if renderers and renderers <= {"colab"}:
+                offenders.append(str(path.relative_to(REPO_ROOT)))
+        self.assertEqual(
+            [],
+            sorted(offenders),
+            "These notebooks set a Plotly renderer for Colab only, so their "
+            f"figures do not render on the documentation site: {sorted(offenders)}",
         )
 
 
